@@ -1,0 +1,74 @@
+{% extends "admin_base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+<h1 class="heading">Lesson quiz results</h1>
+<p class="muted">View student scores, completion status, and reset a quiz attempt if needed.</p>
+
+<section class="grid" style="margin:18px 0">
+    <article class="stat"><small>Total results</small><strong>{{ total_count }}</strong></article>
+    <article class="stat"><small>Passed quizzes</small><strong>{{ passed_count }}</strong></article>
+    <article class="stat"><small>Failed quizzes</small><strong>{{ failed_count }}</strong></article>
+</section>
+
+<form method="get" class="search-row">
+    <input name="q" value="{{ search }}" placeholder="Search student, email, or course">
+    <select name="status" style="padding:10px;border-radius:8px;border:1px solid #394064;background:#090e22;color:white">
+        <option value="all" {% if status == 'all' %}selected{% endif %}>All results</option>
+        <option value="passed" {% if status == 'passed' %}selected{% endif %}>Passed</option>
+        <option value="failed" {% if status == 'failed' %}selected{% endif %}>Failed</option>
+    </select>
+    <button class="btn" type="submit">Filter</button>
+    <a class="btn" href="{{ url_for('admin.quizzes') }}">Clear</a>
+</form>
+
+<section class="panel table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Lesson</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th>Attempt date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results %}
+            <tr>
+                <td>
+                    <strong>{{ row.full_name }}</strong><br>
+                    <span class="muted">{{ row.email }}</span>
+                </td>
+                <td>{{ row.course_title }}</td>
+                <td>{{ row.lesson_title }}</td>
+                <td><strong>{{ row.score }} / 5</strong></td>
+                <td>
+                    {% if row.passed %}
+                        <span class="tag">Passed</span>
+                    {% else %}
+                        <span class="tag" style="background:#4b2630;color:#ffd1dc">Failed</span>
+                    {% endif %}
+                </td>
+                <td>{{ row.attempted_at }}</td>
+                <td>
+                    <form method="post"
+                          action="{{ url_for('admin.quiz_reset') }}"
+                          onsubmit="return confirm('Reset this student quiz and lesson completion?');">
+                        <input type="hidden" name="student_id" value="{{ row.student_id }}">
+                        <input type="hidden" name="course_slug" value="{{ row.course_slug }}">
+                        <input type="hidden" name="lesson_index" value="{{ row.lesson_index }}">
+                        <button class="btn danger" type="submit">Reset</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">No quiz results found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

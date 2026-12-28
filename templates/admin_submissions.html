@@ -1,0 +1,32 @@
+{% extends "admin_base.html" %}
+{% block title %}Assignment Submissions{% endblock %}
+{% block content %}
+<h1 class="heading">{{ assignment.title }} submissions</h1>
+<p class="muted">Due date: {{ assignment.due_date }}</p>
+<p><a class="btn" href="{{ url_for('admin_assignments') }}">Back to assignments</a></p>
+
+<div class="table-wrap" style="margin-top:18px">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Answer</th>
+                <th>Submitted</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for submission in submissions %}
+                <tr>
+                    <td>{{ submission.full_name }}</td>
+                    <td>{{ submission.email }}</td>
+                    <td>{{ submission.answer }}</td>
+                    <td>{{ submission.submitted_at }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">No submissions yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

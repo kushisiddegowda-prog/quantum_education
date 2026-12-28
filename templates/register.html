@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Education — Create Account</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: #030511;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 70px 70px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 90%);
+}
+
+::selection {
+    background: #6976ff;
+    color: white;
+}
+
+a { transition: all 0.3s ease; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #030511; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#5968ff, #985cff);
+    border-radius: 20px;
+}
+
+/* AUTH PAGE */
+
+.auth-body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(91,104,255,0.17), transparent 35%),
+        radial-gradient(circle at 90% 20%, rgba(151,92,255,0.10), transparent 30%),
+        #030511;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    position: relative;
+}
+
+/* LEFT SIDE */
+
+.auth-left {
+    width: 50%;
+    padding: 50px 8%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(50,57,130,0.2), transparent 70%);
+    border-right: 1px solid rgba(105,118,255,0.1);
+}
+
+.auth-left::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -300px;
+    bottom: -250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(105,118,255,0.14), transparent 65%);
+    filter: blur(20px);
+}
+
+.auth-logo {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.auth-logo span { color: #7885ff; }
+
+.auth-left-content {
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+}
+
+.small-title {
+    color: #8995ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.auth-left-content h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(45px, 5vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin: 20px 0 25px;
+}
+
+.auth-left-content h1 span {
+    color: #7885ff;
+    text-shadow: 0 0 25px rgba(120,133,255,0.35);
+}
+
+.auth-left-content p {
+    color: #9299b7;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+/* QUANTUM ORBIT */
+
+.mini-orbit {
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    right: 12%;
+    bottom: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatingQuantum 6s ease-in-out infinite;
+}
+
+.mini-ring {
+    position: absolute;
+    width: 180px;
+    height: 65px;
+    border: 1px solid rgba(103,116,255,0.65);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(103,116,255,0.08);
+}
+
+.ring1 { transform: rotate(30deg); }
+.ring2 { transform: rotate(-30deg); }
+
+.mini-core {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #9d9dff, #626dff 55%, #302e8b);
+    box-shadow: 0 0 25px #6673ff, 0 0 60px rgba(102,115,255,0.45);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.auth-system-info {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #858ca8;
+}
+
+.auth-system-info strong {
+    color: #7885ff;
+    margin-left: 10px;
+}
+
+/* RIGHT SIDE */
+
+.auth-right {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(5,8,22,0.65);
+    backdrop-filter: blur(20px);
+}
+
+.login-box {
+    width: 430px;
+    padding: 45px;
+    background: linear-gradient(145deg, rgba(20,24,52,0.72), rgba(8,11,27,0.82));
+    border: 1px solid rgba(110,120,255,0.16);
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4), inset 0 1px rgba(255,255,255,0.04);
+    backdrop-filter: blur(25px);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-box::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -100px;
+    right: -80px;
+    border-radius: 50%;
+    background: rgba(105,118,255,0.12);
+    filter: blur(20px);
+}
+
+.form-number {
+    color: #7885ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.login-box h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 34px;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.auth-subtitle {
+    color: #858ca8;
+    margin-bottom: 35px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* INPUT FIELDS */
+
+.input-group { margin-bottom: 22px; }
+
+.input-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #cdd1e5;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(70,78,125,0.55);
+    background: rgba(5,8,22,0.7);
+    color: white;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.input-group input::placeholder { color: #555d7c; }
+
+.input-group input:focus {
+    border-color: #6875ff;
+    background: rgba(8,11,30,0.95);
+    box-shadow: 0 0 0 3px rgba(104,117,255,0.08), 0 0 25px rgba(104,117,255,0.08);
+}
+
+/* PASSWORD EYE */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input { padding-right: 55px; }
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    font-size: 19px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.toggle-password:hover {
+    transform: translateY(-50%) scale(1.15);
+}
+
+/* VALIDATION MESSAGES */
+
+.validation-message {
+    display: none;
+    font-size: 12px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.validation-message.error {
+    display: block;
+    color: #ff8d9b;
+    background: rgba(255,65,90,0.10);
+    border: 1px solid rgba(255,65,90,0.3);
+}
+
+.validation-message.success {
+    display: block;
+    color: #76e6ae;
+    background: rgba(50,220,140,0.08);
+    border: 1px solid rgba(50,220,140,0.3);
+}
+
+.password-hint {
+    color: #858ca8;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+/* SUBMIT BUTTON */
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5968ff, #965cff);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    box-shadow: 0 10px 30px rgba(89,104,255,0.2);
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(89,104,255,0.4);
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+    color: #5f6480;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #252a48, transparent);
+}
+
+/* REGISTER */
+
+.register-text {
+    text-align: center;
+    color: #8e94ae;
+    font-size: 13px;
+}
+
+.register-text a {
+    color: #7885ff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.register-text a:hover { color: #a2aaff; }
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #737992;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.back-home:hover { color: #a2a8c2; }
+
+/* FLASH MESSAGE */
+
+.flash-message {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: rgba(105,118,255,0.08);
+    border: 1px solid rgba(105,118,255,0.3);
+    color: #cbd0ff;
+    font-size: 12px;
+}
+
+/* ANIMATION */
+
+@keyframes floatingQuantum {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .auth-container { flex-direction: column; }
+
+    .auth-left,
+    .auth-right { width: 100%; }
+
+    .auth-left {
+        min-height: 420px;
+        padding: 40px 7%;
+    }
+
+    .auth-left-content h1 { font-size: 42px; }
+    .mini-orbit { display: none; }
+
+    .auth-right { padding: 30px 20px; }
+
+    .login-box {
+        width: 100%;
+        max-width: 450px;
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .login-box { padding: 30px 22px; }
+    .auth-left-content h1 { font-size: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <!-- LEFT SIDE -->
+
+    <section class="auth-left">
+
+        <div class="auth-logo">
+            Quantum <span>Education</span>
+        </div>
+
+        <div class="auth-left-content">
+
+            <div class="small-title">⚛ QUANTUM EDUCATION</div>
+
+            <h1>
+                Begin your
+                <span>journey.</span>
+            </h1>
+
+            <p>
+                Create your account and step into a new way
+                of learning quantum computing, technology
+                and the future of computation.
+            </p>
+
+        </div>
+
+        <div class="mini-orbit">
+            <div class="mini-ring ring1"></div>
+            <div class="mini-ring ring2"></div>
+            <div class="mini-core">Q</div>
+        </div>
+
+        <div class="auth-system-info">
+            <span>SYSTEM STATUS</span>
+            <strong>● ONLINE</strong>
+        </div>
+
+    </section>
+
+    <!-- RIGHT SIDE -->
+
+    <section class="auth-right">
+
+        <div class="login-box register-box">
+
+            <div class="form-number">ACCOUNT / 001</div>
+
+            <h2>Create account</h2>
+
+            <p class="auth-subtitle">
+                Start your Quantum Education experience.
+            </p>
+
+            <!-- FLASH MESSAGE -->
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-message">
+                        {{ messages[0] }}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- REGISTRATION FORM -->
+
+            <form action="{{ url_for('register') }}" method="POST">
+
+                <!-- FULL NAME -->
+
+                <div class="input-group">
+
+                    <label for="full_name">Full name</label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+
+                    <div id="nameWarning" class="validation-message"></div>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required>
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('password', this)"
+                            aria-label="Show password">👁️</button>
+
+                    </div>
+
+                    <p class="password-hint">
+                        Minimum 8 characters · One uppercase letter · One number · One special character
+                    </p>
+
+                    <div id="passwordWarning" class="validation-message"></div>
+
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="confirm_password">Confirm password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('confirm_password', this)"
+                            aria-label="Show confirm password">👁️</button>
+
+                    </div>
+
+                    <div id="confirmWarning" class="validation-message"></div>
+
+                </div>
+
+                <!-- SUBMIT -->
+
+                <button type="submit" class="login-btn">
+                    Initialize Account →
+                </button>
+
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="register-text">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign in</a>
+            </div>
+
+            <a href="{{ url_for('home') }}" class="back-home">
+                ← Return to Quantum Education
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- JAVASCRIPT VALIDATION -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.querySelector("form");
+
+    const name = document.getElementById("full_name");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm_password");
+
+    const nameWarning = document.getElementById("nameWarning");
+    const passwordWarning = document.getElementById("passwordWarning");
+    const confirmWarning = document.getElementById("confirmWarning");
+
+    // SHOW WARNING OR SUCCESS MESSAGE
+
+    function showMessage(element, message, type) {
+        element.textContent = message;
+        element.className = "validation-message " + type;
+    }
+
+    function clearMessage(element) {
+        element.textContent = "";
+        element.className = "validation-message";
+    }
+
+    // SHOW / HIDE PASSWORD
+
+    window.togglePassword = function (inputId, button) {
+
+        const input = document.getElementById(inputId);
+
+        if (!input) return;
+
+        const isHidden = input.type === "password";
+
+        input.type = isHidden ? "text" : "password";
+
+        button.textContent = isHidden ? "🙈" : "👁️";
+
+        button.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+    };
+
+    // FULL NAME VALIDATION
+
+    name.addEventListener("input", function () {
+
+        if (/[^A-Za-z ]/.test(name.value)) {
+
+            showMessage(
+                nameWarning,
+                "⚠ Only letters and spaces are allowed. Numbers and special characters are not accepted.",
+                "error"
+            );
+
+        } else if (name.value.trim() !== "") {
+
+            showMessage(
+                nameWarning,
+                "✓ Name looks good!",
+                "success"
+            );
+
+        } else {
+
+            clearMessage(nameWarning);
+
+        }
+    });
+
+    // PASSWORD VALIDATION
+
+    function validatePassword() {
+
+        const value = password.value;
+        const problems = [];
+
+        if (value.length < 8)
+            problems.push("at least 8 characters");
+
+        if (!/[A-Z]/.test(value))
+            problems.push("one uppercase letter");
+
+        if (!/[0-9]/.test(value))
+            problems.push("one number");
+
+        if (!/[^A-Za-z0-9]/.test(value))
+            problems.push("one special character");
+
+        if (problems.length > 0) {
+
+            showMessage(
+                passwordWarning,
+                "⚠ Password needs " + problems.join(", ") + ".",
+                "error"
+            );
+
+            return false;
+
+        }
+
+        showMessage(
+            passwordWarning,
+            "✓ Password meets all requirements!",
+            "success"
+        );
+
+        return true;
+    }
+
+    password.addEventListener("input", function () {
+        validatePassword();
+        checkMatch();
+    });
+
+    // CONFIRM PASSWORD VALIDATION
+
+    function checkMatch() {
+
+        if (confirmPassword.value === "") {
+            clearMessage(confirmWarning);
+            return false;
+        }
+
+        if (password.value === confirmPassword.value) {
+
+            showMessage(
+                confirmWarning,
+                "✓ Passwords match!",
+                "success"
+            );
+
+            return true;
+
+        }
+
+        showMessage(
+            confirmWarning,
+            "⚠ Passwords do not match. Please try again.",
+            "error"
+        );
+
+        return false;
+    }
+
+    confirmPassword.addEventListener("input", checkMatch);
+
+    // FINAL VALIDATION BEFORE SUBMIT
+
+    form.addEventListener("submit", function (event) {
+
+        let valid = true;
+
+        const namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
+
+        if (!namePattern.test(name.value.trim())) {
+
+            showMessage(
+                nameWarning,
+                "⚠ Please enter a valid name using only letters and spaces.",
+                "error"
+            );
+
+            valid = false;
+
+        }
+
+        if (!validatePassword()) {
+            valid = false;
+        }
+
+        if (!checkMatch()) {
+            valid = false;
+        }
+
+        if (!valid) {
+            event.preventDefault();
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

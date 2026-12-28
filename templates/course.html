@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | Quantum Education</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(100,90,255,.18), transparent 30%),
+                radial-gradient(circle at 85% 75%, rgba(0,220,255,.10), transparent 30%),
+                #050816;
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(5,8,22,.90);
+            padding: 25px 7%;
+            border-bottom: 1px solid rgba(255,255,255,.10);
+            backdrop-filter: blur(20px);
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #aeb5d0;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        nav a {
+            color: #c5c9e0;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #36d9ff;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #aeb5d0;
+            font-size: 15px;
+        }
+
+        .flash {
+            background: rgba(80,120,255,.13);
+            color: #d9e8ff;
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(120,150,255,.3);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: rgba(255,255,255,.045);
+            border-radius: 18px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,.10);
+            transition: .3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(140,140,255,.5);
+            box-shadow: 0 15px 40px rgba(70,70,255,.13);
+        }
+
+        .course-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            background: rgba(120,110,255,.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .course-card h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            color: #aeb5d0;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 22px;
+            min-height: 45px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #aeb5d0;
+        }
+
+        .progress-info strong {
+            color: #918cff;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 9px;
+            background: rgba(255,255,255,.08);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: var(--progress, 0%);
+            background: linear-gradient(90deg, #716aff, #36d9ff);
+            border-radius: 20px;
+            transition: width .5s ease;
+            box-shadow: 0 0 15px rgba(100,120,255,.4);
+        }
+
+        .course-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(90deg, #716aff, #5550d9);
+            color: white;
+            padding: 13px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: .3s;
+        }
+
+        .course-btn:hover {
+            background: linear-gradient(90deg, #5550d9, #287fae);
+            box-shadow: 0 5px 20px rgba(100,120,255,.2);
+        }
+
+        .empty {
+            background: rgba(255,255,255,.045);
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,.10);
+        }
+
+        .empty h3 {
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #aeb5d0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777f9e;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 22px 5%;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .heading h2 {
+                font-size: 25px;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚛ Quantum Education</h1>
+    <p>Explore courses and improve your quantum computing knowledge.</p>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('courses') }}">Courses</a>
+        <a href="{{ url_for('progress') }}">My Progress</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h2>Your Courses</h2>
+        <p>Continue learning and track your quantum computing progress.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if courses %}
+
+        <div class="course-grid">
+
+            {% for course in courses %}
+
+                {% set percent = course.percent | default(0) | int %}
+                {% set done = course.done | default(0) | int %}
+                {% set total = course.total | default(0) | int %}
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        {{ course.icon | default('⚛️') }}
+                    </div>
+
+                    <h3>
+                        {{ course.title | default('Quantum Course') }}
+                    </h3>
+
+                    <p>
+                        {{ course.description | default('Explore this course and learn new concepts through interactive lessons.') }}
+                    </p>
+
+                    <div class="progress-info">
+                        <span>Lessons Completed</span>
+                        <strong>{{ done }}/{{ total }}</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill"
+                             style="--progress: {{ [0, [percent, 100] | min] | max }}%;">
+                        </div>
+                    </div>
+
+                    <div class="progress-info">
+                        <span>Course Progress</span>
+                        <strong>{{ percent }}%</strong>
+                    </div>
+
+                    <a class="course-btn"
+                       href="{{ url_for('course_detail', slug=course.slug) }}">
+
+                        {% if percent >= 100 %}
+                            Review Course
+                        {% elif percent > 0 %}
+                            Continue Learning
+                        {% else %}
+                            Start Learning
+                        {% endif %}
+
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Courses Available</h3>
+            <p>Please check back later for new courses.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 Quantum Education | Learn Beyond Limits
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Quantum Education</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(100,90,255,.20), transparent 30%),
+                radial-gradient(circle at 85% 75%, rgba(0,220,255,.12), transparent 30%),
+                #050816;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            min-height: 75px;
+            padding: 15px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(5,8,22,.85);
+            border-bottom: 1px solid rgba(255,255,255,.10);
+            backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #918cff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #c5c9e0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #918cff;
+        }
+
+        .logout {
+            padding: 9px 17px;
+            border: 1px solid rgba(140,140,255,.4);
+            border-radius: 9px;
+        }
+
+        /* MAIN */
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 55px 0 80px;
+        }
+
+        .tag {
+            color: #918cff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(35px, 5vw, 60px);
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            color: #aeb5d0;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 750px;
+            margin-bottom: 35px;
+        }
+
+        /* WELCOME */
+        .welcome {
+            padding: 30px;
+            border-radius: 22px;
+            background: linear-gradient(
+                135deg,
+                rgba(100,90,255,.15),
+                rgba(0,210,255,.07)
+            );
+            border: 1px solid rgba(140,140,255,.2);
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #b8bfd9;
+            line-height: 1.7;
+        }
+
+        /* STATISTICS */
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat {
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.10);
+            transition: .3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            border-color: rgba(140,140,255,.5);
+            box-shadow: 0 15px 40px rgba(70,70,255,.13);
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .stat-number {
+            color: #918cff;
+            font-size: 31px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .stat-label {
+            color: #9299b8;
+            font-size: 13px;
+        }
+
+        /* OVERALL PROGRESS */
+        .overall {
+            padding: 30px;
+            border-radius: 23px;
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.10);
+            margin-bottom: 40px;
+        }
+
+        .overall-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .overall-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .percentage {
+            color: #918cff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 13px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.08);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: var(--progress, 0%);
+            border-radius: 20px;
+            background: linear-gradient(90deg, #716aff, #36d9ff);
+            box-shadow: 0 0 20px rgba(100,120,255,.5);
+        }
+
+        .overall-bottom {
+            display: flex;
+            justify-content: space-between;
+            color: #858ca8;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        /* COURSES */
+        .section-title {
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .course {
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.10);
+            transition: .3s;
+        }
+
+        .course:hover {
+            transform: translateY(-4px);
+            border-color: rgba(140,140,255,.45);
+        }
+
+        .course-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .course-name {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .course-percent {
+            color: #918cff;
+            font-weight: bold;
+        }
+
+        .course-bar {
+            height: 8px;
+            width: 100%;
+            background: rgba(255,255,255,.08);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .course-fill {
+            height: 100%;
+            width: var(--course-progress, 0%);
+            border-radius: 20px;
+            background: linear-gradient(90deg, #716aff, #36d9ff);
+        }
+
+        .course-info {
+            color: #9299b8;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .course-link {
+            display: inline-block;
+            color: #c5c3ff;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 9px 14px;
+            border: 1px solid rgba(140,140,255,.4);
+            border-radius: 9px;
+            transition: .3s;
+        }
+
+        .course-link:hover {
+            background: rgba(120,120,255,.15);
+        }
+
+        .empty-message {
+            color: #9299b8;
+            padding: 25px;
+            background: rgba(255,255,255,.04);
+            border-radius: 15px;
+        }
+
+        /* QUICK LINKS */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .quick-card {
+            display: block;
+            padding: 23px;
+            text-decoration: none;
+            color: white;
+            border-radius: 18px;
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.10);
+            transition: .3s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-4px);
+            border-color: #918cff;
+        }
+
+        .quick-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .quick-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .quick-card p {
+            color: #9299b8;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* MOTIVATION */
+        .motivation {
+            padding: 30px;
+            border-radius: 22px;
+            text-align: center;
+            background: linear-gradient(
+                135deg,
+                rgba(100,90,255,.12),
+                rgba(0,210,255,.07)
+            );
+            border: 1px solid rgba(130,130,255,.15);
+        }
+
+        .motivation h2 {
+            margin-bottom: 12px;
+        }
+
+        .motivation p {
+            color: #aeb5d0;
+            line-height: 1.7;
+        }
+
+        /* FLASH MESSAGES */
+        .flash-message {
+            padding: 13px 17px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            color: #d9e8ff;
+            background: rgba(80,120,255,.13);
+            border: 1px solid rgba(120,150,255,.3);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #777f9e;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+
+        /* MOBILE */
+        @media(max-width: 700px) {
+            nav {
+                padding: 18px 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .container {
+                width: 90%;
+                padding-top: 40px;
+            }
+
+            .overall-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .overall-bottom {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="{{ url_for('lesson_quizzes') }}"
+       style="position:fixed; right:22px; bottom:22px; z-index:9999; display:flex; align-items:center; gap:9px; padding:14px 18px; border:2px solid #a5b4fc; border-radius:999px; background:#087e83; color:white; text-decoration:none; font-weight:bold; box-shadow:0 12px 35px rgba(0,0,0,.55);">
+        🧠 TAKE QUIZ
+    </a>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            Quantum <span>Education</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('courses') }}">Courses</a>
+            <a href="{{ url_for('lesson_quizzes') }}" style="padding:8px 12px; border-radius:8px; background:#087e83; color:white; font-weight:bold;">Quiz</a>
+            <a href="{{ url_for('events') }}">Events</a>
+            <a href="{{ url_for('assignments') }}">Assignments</a>
+            <a href="{{ url_for('achievements') }}">Achievements</a>
+            <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="tag">YOUR LEARNING WORKSPACE</div>
+
+        <h1>Dashboard.</h1>
+
+        <p class="intro">
+            Explore quantum computing, continue your lessons,
+            and monitor your learning journey in one place.
+        </p>
+
+        <a href="{{ url_for('lesson_quizzes') }}"
+           style="display:flex; justify-content:space-between; align-items:center; gap:18px; margin:18px 0 28px; padding:18px 20px; border:1px solid #6d61df; border-radius:14px; background:linear-gradient(135deg,#4f46e5,#087e83); color:white; text-decoration:none;">
+            <div>
+                <strong style="display:block; font-size:20px;">Take a 5-Question Lesson Quiz</strong>
+                <span style="display:block; margin-top:5px; color:#e0e7ff;">Start with Quantum Computing Basics — pass 4/5 to complete the lesson.</span>
+            </div>
+            <span style="flex:none; padding:10px 14px; border-radius:9px; background:white; color:#312e81; font-weight:bold;">Start Quiz →</span>
+        </a>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <h2>
+                Welcome back,
+                {{ session.get('user_name', 'Learner') }}! 👋
+            </h2>
+
+            <p>
+                Continue exploring the fascinating world of quantum
+                computing. Every lesson brings you closer to mastering
+                quantum concepts and technologies.
+            </p>
+        </section>
+
+        <!-- QUICK STATISTICS -->
+        <section class="overview">
+
+            <div class="stat">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number">{{ course_count }}</div>
+                <div class="stat-label">Available Courses</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">✅</div>
+                <div class="stat-number">{{ completed_count }}</div>
+                <div class="stat-label">Lessons Completed</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">📖</div>
+                <div class="stat-number">{{ total_lessons }}</div>
+                <div class="stat-label">Total Lessons</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-number">{{ overall_percent }}%</div>
+                <div class="stat-label">Overall Progress</div>
+            </div>
+
+        </section>
+
+        <!-- OVERALL PROGRESS -->
+        <section class="overall">
+
+            <div class="overall-top">
+                <div class="overall-title">
+                    ⚛️ Overall Learning Progress
+                </div>
+
+                <div class="percentage">
+                    {{ overall_percent }}%
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div
+                    class="progress-fill"
+                    style="--progress: {{ overall_percent }}%;">
+                </div>
+            </div>
+
+            <div class="overall-bottom">
+                <span>{{ completed_count }} lessons completed</span>
+                <span>{{ total_lessons }} total lessons</span>
+            </div>
+
+        </section>
+
+        <!-- COURSE PROGRESS -->
+        <h2 class="section-title">📚 Your Courses</h2>
+
+        {% if courses %}
+
+            <section class="courses">
+
+                {% for course in courses %}
+
+                    <div class="course">
+
+                        <div class="course-top">
+                            <div class="course-name">
+                                {{ course.title }}
+                            </div>
+
+                            <div class="course-percent">
+                                {{ course.percent }}%
+                            </div>
+                        </div>
+
+                        <div class="course-bar">
+                            <div
+                                class="course-fill"
+                                style="--course-progress: {{ course.percent }}%;">
+                            </div>
+                        </div>
+
+                        <div class="course-info">
+                            {{ course.done }} / {{ course.total }}
+                            lessons completed
+                        </div>
+
+                        <a
+                            class="course-link"
+                            href="{{ url_for('course_detail', slug=course.slug) }}">
+                            Continue Learning →
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <div class="empty-message">
+                No courses are currently available.
+            </div>
+
+        {% endif %}
+
+        <!-- QUICK ACCESS -->
+        <h2 class="section-title">🚀 Explore Quantum Education</h2>
+
+        <section class="quick-links">
+
+            
+            <a class="quick-card" href="{{ url_for('events') }}">
+                <div class="quick-icon">⚛️</div>
+                <h3>Events</h3>
+                <p>Discover quantum workshops and activities.</p>
+            </a>
+
+            <a class="quick-card" href="{{ url_for('assignments') }}">
+                <div class="quick-icon">📝</div>
+                <h3>Assignments</h3>
+                <p>Practice concepts through learning activities.</p>
+            </a>
+
+            <a class="quick-card" href="{{ url_for('achievements') }}">
+                <div class="quick-icon">🏆</div>
+                <h3>Achievements</h3>
+                <p>Explore your learning milestones.</p>
+            </a>
+            <a class="quick-card" href="{{ url_for('lesson_quizzes') }}">
+                <div class="quick-icon">🧠</div>
+                <h3>Lesson Quizzes</h3>
+                <p>Take 5-question quizzes and complete lessons.</p>
+            </a>
+            <a class="quick-card" href="{{ url_for('quantum_lab') }}">
+                <div class="quick-icon">🧪</div>
+                <h3>Interactive Quantum Lab</h3>
+                <p>Experiment with qubits and quantum gates.</p>
+            </a>
+
+        </section>
+
+        <!-- MOTIVATION -->
+        <section class="motivation">
+            <h2>🌌 Keep Exploring!</h2>
+
+            <p>
+                Every concept you learn is a step towards understanding
+                the quantum world. Keep experimenting, keep questioning,
+                and keep learning!
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Quantum Education | Learn. Explore. Innovate.
+    </footer>
+
+</body>
+</html>

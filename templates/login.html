@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quantum Education — Login</title>
+
+    <style>
+    /* =====================================================
+   QUANTUM EDUCATION — ADVANCED UI
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: #030511;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+
+    background-size: 70px 70px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        transparent 90%
+    );
+}
+
+::selection {
+    background: #6976ff;
+    color: white;
+}
+
+a {
+    transition: all 0.3s ease;
+}
+
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #030511;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        #5968ff,
+        #985cff
+    );
+
+    border-radius: 20px;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+    height: 78px;
+    width: 100%;
+
+    padding: 0 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+
+    z-index: 1000;
+
+    background: rgba(3, 5, 17, 0.72);
+
+    border-bottom: 1px solid rgba(120, 130, 255, 0.12);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.navbar::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -1px;
+    left: 15%;
+    right: 15%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(105, 118, 255, 0.7),
+        transparent
+    );
+
+    filter: blur(1px);
+}
+
+.logo {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #7c8cff;
+    font-size: 28px;
+
+    text-shadow:
+        0 0 15px rgba(124, 140, 255, 0.8);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links a {
+    color: #aeb4d3;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: white;
+
+    background: rgba(105, 118, 255, 0.08);
+}
+
+.nav-login {
+    border: 1px solid rgba(105, 118, 255, 0.4);
+
+    background: rgba(90, 105, 255, 0.04);
+}
+
+.nav-login:hover {
+    border-color: #7480ff;
+
+    box-shadow:
+        0 0 20px rgba(105, 118, 255, 0.15);
+}
+
+.nav-register {
+    background:
+        linear-gradient(
+            135deg,
+            #5968ff,
+            #985cff
+        );
+
+    color: white !important;
+
+    box-shadow:
+        0 8px 25px rgba(89, 104, 255, 0.22);
+}
+
+.nav-register:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 35px rgba(89, 104, 255, 0.4);
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+    min-height: 100vh;
+
+    padding: 150px 9% 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(91, 104, 255, 0.18),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 15% 80%,
+            rgba(151, 92, 255, 0.10),
+            transparent 30%
+        ),
+        #030511;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    top: 100px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(105, 118, 255, 0.12),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    animation: floatingGlow 7s ease-in-out infinite;
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    left: -400px;
+    bottom: -500px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(105, 118, 255, 0.1);
+
+    box-shadow:
+        0 0 80px rgba(105, 118, 255, 0.08);
+
+    animation: rotateOrb 20s linear infinite;
+}
+
+.hero-content {
+    width: 55%;
+
+    z-index: 2;
+}
+
+.small-title {
+    color: #8995ff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 22px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.small-title::before {
+    content: "";
+
+    width: 28px;
+    height: 1px;
+
+    background: #7885ff;
+
+    box-shadow:
+        0 0 10px #7885ff;
+}
+
+.hero h1 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(48px, 6vw, 82px);
+
+    line-height: 1.02;
+
+    letter-spacing: -3px;
+
+    margin-bottom: 28px;
+}
+
+.hero h1 span {
+    background:
+        linear-gradient(
+            90deg,
+            #7381ff,
+            #b46cff,
+            #6c9dff
+        );
+
+    background-size: 200% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientFlow 5s linear infinite;
+}
+
+.hero p {
+    color: #969dbd;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+    max-width: 650px;
+
+    margin-bottom: 38px;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 27px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: all 0.35s ease;
+}
+
+.primary-btn {
+    background:
+        linear-gradient(
+            135deg,
+            #5968ff,
+            #985cff
+        );
+
+    color: white;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 40px rgba(89, 104, 255, 0.25);
+}
+
+.primary-btn::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 80%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.25),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: 0.6s;
+}
+
+.primary-btn:hover::before {
+    left: 140%;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 45px rgba(89, 104, 255, 0.45);
+}
+
+.secondary-btn {
+    border: 1px solid rgba(110, 120, 180, 0.35);
+
+    color: #cdd1e8;
+
+    background: rgba(255,255,255,0.025);
+
+    backdrop-filter: blur(10px);
+}
+
+.secondary-btn:hover {
+    border-color: #7885ff;
+
+    background: rgba(105, 118, 255, 0.08);
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   QUANTUM VISUAL
+===================================================== */
+
+.quantum-visual {
+    width: 440px;
+    height: 440px;
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    animation: floatingQuantum 6s ease-in-out infinite;
+}
+
+.quantum-visual::before {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(105, 113, 255, 0.18),
+            transparent 70%
+        );
+
+    filter: blur(25px);
+}
+
+.quantum-core {
+    width: 125px;
+    height: 125px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 50px;
+    font-weight: bold;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #aaaaff,
+            #6468e9 45%,
+            #29276d 70%,
+            #10102e
+        );
+
+    box-shadow:
+        0 0 25px #6871ff,
+        0 0 70px rgba(104, 113, 255, 0.55),
+        inset 0 0 30px rgba(255,255,255,0.15);
+
+    z-index: 3;
+
+    animation: corePulse 3s ease-in-out infinite;
+}
+
+.orbit {
+    position: absolute;
+
+    border: 1px solid rgba(130, 140, 255, 0.45);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px rgba(105, 118, 255, 0.05);
+
+    animation: orbitGlow 4s ease-in-out infinite alternate;
+}
+
+.orbit-one {
+    width: 280px;
+    height: 130px;
+
+    transform: rotate(30deg);
+}
+
+.orbit-two {
+    width: 330px;
+    height: 170px;
+
+    transform: rotate(-40deg);
+}
+
+.orbit-three {
+    width: 380px;
+    height: 210px;
+
+    transform: rotate(70deg);
+}
+
+.particle {
+    width: 10px;
+    height: 10px;
+
+    position: absolute;
+
+    background: #a49aff;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px #9b8cff,
+        0 0 25px rgba(155, 140, 255, 0.7);
+
+    animation: particlePulse 2s ease-in-out infinite alternate;
+}
+
+.p1 {
+    top: 40px;
+    left: 210px;
+}
+
+.p2 {
+    right: 40px;
+    top: 190px;
+}
+
+.p3 {
+    bottom: 45px;
+    left: 100px;
+}
+
+.p4 {
+    left: 40px;
+    top: 130px;
+}
+
+.p5 {
+    right: 100px;
+    bottom: 60px;
+}
+
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+.section,
+.features-section {
+    padding: 120px 9%;
+
+    position: relative;
+}
+
+.section::before,
+.features-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(92, 104, 255, 0.07),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    pointer-events: none;
+}
+
+.section-heading {
+    max-width: 700px;
+
+    margin-bottom: 65px;
+}
+
+.section-heading span {
+    color: #7480ff;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(36px, 4vw, 52px);
+
+    letter-spacing: -1.5px;
+
+    margin: 14px 0 20px;
+}
+
+.section-heading strong {
+    color: #7885ff;
+}
+
+.section-heading p {
+    color: #9298b5;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   INFO CARDS
+===================================================== */
+
+.info-cards {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.info-card {
+    padding: 38px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25, 29, 63, 0.78),
+            rgba(10, 13, 32, 0.8)
+        );
+
+    border: 1px solid rgba(105, 118, 255, 0.15);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(15px);
+
+    transition: all 0.4s ease;
+}
+
+.info-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    top: -60px;
+    right: -60px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(105, 118, 255, 0.12);
+
+    filter: blur(10px);
+
+    transition: 0.4s;
+}
+
+.info-card:hover::before {
+    transform: scale(2);
+}
+
+.info-card::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #7180ff,
+            transparent
+        );
+
+    opacity: 0;
+
+    transition: 0.4s;
+}
+
+.info-card:hover::after {
+    opacity: 1;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+
+    border-color: rgba(105, 118, 255, 0.5);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.35),
+        0 0 35px rgba(105,118,255,0.08);
+}
+
+.card-icon {
+    font-size: 35px;
+
+    margin-bottom: 22px;
+
+    filter:
+        drop-shadow(
+            0 0 10px rgba(120,130,255,0.5)
+        );
+}
+
+.info-card h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 20px;
+
+    margin-bottom: 13px;
+}
+
+.info-card p {
+    color: #9298b4;
+
+    line-height: 1.8;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.features-section {
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(80,90,255,0.06),
+            transparent 50%
+        ),
+        #06091a;
+}
+
+.feature-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.feature {
+    padding: 38px;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(17, 21, 48, 0.85),
+            rgba(9, 12, 28, 0.85)
+        );
+
+    border: 1px solid rgba(105, 118, 255, 0.12);
+
+    border-left: 2px solid #6976ff;
+
+    border-radius: 0 15px 15px 0;
+
+    transition: 0.4s;
+}
+
+.feature:hover {
+    transform: translateX(6px);
+
+    border-color: rgba(105, 118, 255, 0.4);
+
+    box-shadow:
+        -15px 15px 40px rgba(0,0,0,0.25);
+}
+
+.feature-number {
+    color: #6976ff;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 17px;
+}
+
+.feature h3 {
+    font-family: "Space Grotesk", sans-serif;
+
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: #9197b4;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   CTA
+===================================================== */
+
+.cta {
+    text-align: center;
+
+    padding: 150px 20px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(100, 90, 255, 0.17),
+            transparent 45%
+        );
+}
+
+.cta::before,
+.cta::after {
+    content: "";
+
+    position: absolute;
+
+    border: 1px solid rgba(105,118,255,0.08);
+
+    border-radius: 50%;
+}
+
+.cta::before {
+    width: 500px;
+    height: 500px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+.cta::after {
+    width: 750px;
+    height: 750px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+.cta h2 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(38px, 5vw, 55px);
+
+    letter-spacing: -2px;
+
+    margin-bottom: 20px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.cta h2 span {
+    color: #7b87ff;
+
+    text-shadow:
+        0 0 25px rgba(123,135,255,0.35);
+}
+
+.cta p {
+    color: #969cb7;
+
+    margin-bottom: 32px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    padding: 60px 9%;
+
+    border-top: 1px solid rgba(105,118,255,0.12);
+
+    text-align: center;
+
+    color: #777e9b;
+
+    background: #030511;
+}
+
+.footer-logo {
+    font-family: "Space Grotesk", sans-serif;
+
+    color: white;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.copyright {
+    margin-top: 20px;
+
+    font-size: 12px;
+
+    color: #626982;
+}
+
+
+/* =====================================================
+   LOGIN / AUTH PAGE
+===================================================== */
+
+.auth-body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 20% 50%,
+            rgba(91, 104, 255, 0.17),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(151, 92, 255, 0.10),
+            transparent 30%
+        ),
+        #030511;
+}
+
+.auth-container {
+    min-height: 100vh;
+
+    display: flex;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   AUTH LEFT
+===================================================== */
+
+.auth-left {
+    width: 50%;
+
+    padding: 50px 8%;
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(50, 57, 130, 0.2),
+            transparent 70%
+        );
+
+    border-right: 1px solid rgba(105,118,255,0.1);
+}
+
+.auth-left::before {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -300px;
+    bottom: -250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(105,118,255,0.14),
+            transparent 65%
+        );
+
+    filter: blur(20px);
+}
+
+.auth-logo {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 21px;
+
+    font-weight: 700;
+}
+
+.auth-left-content {
+    max-width: 520px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.auth-left-content h1 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(45px, 5vw, 68px);
+
+    line-height: 1.05;
+
+    letter-spacing: -2px;
+
+    margin: 20px 0 25px;
+}
+
+.auth-left-content h1 span {
+    color: #7885ff;
+
+    text-shadow:
+        0 0 25px rgba(120,133,255,0.35);
+}
+
+.auth-left-content p {
+    color: #9299b7;
+
+    line-height: 1.9;
+
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   MINI QUANTUM
+===================================================== */
+
+.mini-orbit {
+    width: 200px;
+    height: 200px;
+
+    position: absolute;
+
+    right: 12%;
+    bottom: 10%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    animation: floatingQuantum 6s ease-in-out infinite;
+}
+
+.mini-ring {
+    position: absolute;
+
+    width: 180px;
+    height: 65px;
+
+    border: 1px solid rgba(103,116,255,0.65);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px rgba(103,116,255,0.08);
+}
+
+.ring1 {
+    transform: rotate(30deg);
+}
+
+.ring2 {
+    transform: rotate(-30deg);
+}
+
+.mini-core {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #9d9dff,
+            #626dff 55%,
+            #302e8b
+        );
+
+    box-shadow:
+        0 0 25px #6673ff,
+        0 0 60px rgba(102,115,255,0.45);
+
+    font-size: 25px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   AUTH RIGHT
+===================================================== */
+
+.auth-right {
+    width: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px;
+
+    background:
+        rgba(5, 8, 22, 0.65);
+
+    backdrop-filter: blur(20px);
+}
+
+.login-box {
+    width: 430px;
+
+    padding: 45px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20,24,52,0.72),
+            rgba(8,11,27,0.82)
+        );
+
+    border: 1px solid rgba(110,120,255,0.16);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.4),
+        inset 0 1px rgba(255,255,255,0.04);
+
+    backdrop-filter: blur(25px);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.login-box::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -100px;
+    right: -80px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(105,118,255,0.12);
+
+    filter: blur(20px);
+}
+
+.login-box h2 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 34px;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 10px;
+
+    position: relative;
+}
+
+.auth-subtitle {
+    color: #858ca8;
+
+    margin-bottom: 35px;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #cdd1e5;
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+
+    padding: 15px 16px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(70,78,125,0.55);
+
+    background:
+        rgba(5,8,22,0.7);
+
+    color: white;
+
+    outline: none;
+
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: #555d7c;
+}
+
+.input-group input:focus {
+    border-color: #6875ff;
+
+    background: rgba(8,11,30,0.95);
+
+    box-shadow:
+        0 0 0 3px rgba(104,117,255,0.08),
+        0 0 25px rgba(104,117,255,0.08);
+}
+
+
+/* =====================================================
+   PASSWORD LABEL
+===================================================== */
+
+.password-label {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.password-label a {
+    color: #7480ff;
+
+    text-decoration: none;
+
+    font-size: 12px;
+}
+
+.password-label a:hover {
+    color: #a0a9ff;
+}
+
+
+/* =====================================================
+   LOGIN BUTTON
+===================================================== */
+
+.login-btn {
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5968ff,
+            #965cff
+        );
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.35s ease;
+
+    box-shadow:
+        0 10px 30px rgba(89,104,255,0.2);
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 40px rgba(89,104,255,0.4);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.divider {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 30px 0;
+
+    color: #5f6480;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #252a48,
+            transparent
+        );
+}
+
+
+/* =====================================================
+   REGISTER
+===================================================== */
+
+.register-text {
+    text-align: center;
+
+    color: #8e94ae;
+
+    font-size: 13px;
+}
+
+.register-text a {
+    color: #7885ff;
+
+    text-decoration: none;
+
+    font-weight: 700;
+}
+
+.register-text a:hover {
+    color: #a2aaff;
+}
+
+
+/* =====================================================
+   BACK HOME
+===================================================== */
+
+.back-home {
+    display: block;
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #737992;
+
+    text-decoration: none;
+
+    font-size: 12px;
+}
+
+.back-home:hover {
+    color: #a2a8c2;
+}
+
+
+/* =====================================================
+   FLASH MESSAGE
+===================================================== */
+
+.flash-message {
+    padding: 13px 15px;
+
+    margin-bottom: 20px;
+
+    border-radius: 9px;
+
+    background:
+        rgba(105,118,255,0.08);
+
+    border: 1px solid rgba(105,118,255,0.3);
+
+    color: #cbd0ff;
+
+    font-size: 12px;
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,0.15);
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes floatingQuantum {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+@keyframes floatingGlow {
+
+    0%,
+    100% {
+        transform: translate(0,0);
+    }
+
+    50% {
+        transform: translate(-25px,20px);
+    }
+}
+
+
+@keyframes corePulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 25px #6871ff,
+            0 0 70px rgba(104,113,255,0.5),
+            inset 0 0 30px rgba(255,255,255,0.15);
+    }
+
+    50% {
+        box-shadow:
+            0 0 35px #7b84ff,
+            0 0 100px rgba(104,113,255,0.7),
+            inset 0 0 40px rgba(255,255,255,0.2);
+    }
+}
+
+
+@keyframes particlePulse {
+
+    from {
+        transform: scale(0.8);
+        opacity: 0.65;
+    }
+
+    to {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+}
+
+
+@keyframes orbitGlow {
+
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes gradientFlow {
+
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+
+@keyframes rotateOrb {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 5px;
+    }
+
+    .nav-links a {
+        padding: 8px 10px;
+    }
+
+    .nav-links a:not(.nav-login):not(.nav-register) {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding-top: 140px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .small-title {
+        justify-content: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+    .quantum-visual {
+        margin-top: 60px;
+
+        transform: scale(0.75);
+    }
+
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .auth-left,
+    .auth-right {
+        width: 100%;
+    }
+
+    .auth-left {
+        min-height: 420px;
+
+        padding: 40px 7%;
+    }
+
+    .auth-left-content h1 {
+        font-size: 42px;
+    }
+
+    .mini-orbit {
+        display: none;
+    }
+
+    .auth-right {
+        padding: 30px 20px;
+    }
+
+    .login-box {
+        width: 100%;
+
+        max-width: 450px;
+
+        padding: 35px 25px;
+    }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .navbar {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .logo span {
+        font-size: 23px;
+    }
+
+    .nav-register,
+    .nav-login {
+        padding: 8px 12px !important;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+
+        letter-spacing: -2px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    .quantum-visual {
+        transform: scale(0.62);
+    }
+
+    .section,
+    .features-section {
+        padding: 90px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 36px;
+    }
+
+    .info-card,
+    .feature {
+        padding: 28px;
+    }
+
+    .cta {
+        padding: 100px 20px;
+    }
+
+    .cta h2 {
+        font-size: 38px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+    </style>
+
+</head>
+
+<body class="auth-body">
+
+
+<div class="auth-container">
+
+
+    <!-- ================= LEFT PANEL ================= -->
+
+    <section class="auth-left">
+
+        <div class="auth-logo">
+            Quantum <span>Education</span>
+        </div>
+
+
+        <div class="auth-left-content">
+
+            <div class="small-title">
+                ⚛ QUANTUM EDUCATION
+            </div>
+
+            <h1>
+                Welcome
+                <span>back.</span>
+            </h1>
+
+            <p>
+                Continue your journey into quantum computing,
+                emerging technology and the future of digital
+                learning.
+            </p>
+
+        </div>
+
+
+        <!-- QUANTUM ANIMATION -->
+
+        <div class="mini-orbit">
+
+            <div class="mini-ring ring1"></div>
+
+            <div class="mini-ring ring2"></div>
+
+            <div class="mini-core">
+                Q
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= RIGHT PANEL ================= -->
+
+    <section class="auth-right">
+
+
+        <div class="login-box">
+
+            <h2>
+                Sign in
+            </h2>
+
+            <p class="auth-subtitle">
+                Access your Quantum Education account.
+            </p>
+
+
+            <!-- FLASH MESSAGE -->
+
+            {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                    <div class="flash-message">
+
+                        {{ messages[0] }}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form action="{{ url_for('login') }}"
+                  method="POST">
+
+
+                <div class="input-group">
+
+                    <label>
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="username"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+
+
+                <div class="input-group">
+
+                    <div class="password-label">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <a href="{{ url_for('forgot_password') }}">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="login-btn">
+
+                    Access Quantum Space →
+
+                </button>
+
+            </form>
+
+
+
+            <div class="divider">
+                OR
+            </div>
+
+
+
+            <div class="register-text">
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Create one
+                </a>
+
+            </div>
+
+            <div class="register-text" style="margin-top:14px;">
+                Administrator?
+                <a href="{{ url_for('admin.login') }}">
+                    Open Admin Login
+                </a>
+            </div>
+
+
+
+            <a
+                href="{{ url_for('home') }}"
+                class="back-home">
+
+                ← Return to Quantum Education
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+</body>
+
+</html>

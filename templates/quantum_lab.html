@@ -1,0 +1,1408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Quantum Lab</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #050816;
+    color: white;
+}
+
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 0 60px;
+}
+
+.back {
+    color: #938cff;
+    text-decoration: none;
+}
+
+.back:hover { color: white; }
+
+header { margin: 25px 0; }
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.complete-lab {
+    display: inline-block;
+    margin-top: 16px;
+}
+
+.complete-lab button {
+    background: #087e83;
+}
+
+header p, .muted {
+    color: #aab2cc;
+    line-height: 1.6;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 25px 0;
+}
+
+.tab {
+    padding: 12px 17px;
+    border: 1px solid #39345f;
+    border-radius: 10px;
+    background: #11162b;
+    color: #c9c8e8;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab.active, .tab:hover {
+    background: #655cff;
+    color: white;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.panel {
+    margin-bottom: 22px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.panel h2 { margin-top: 0; }
+
+.panel h3 { margin-top: 22px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.three-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+}
+
+.info-card {
+    background: rgba(100,90,255,.08);
+    border: 1px solid rgba(150,140,255,.16);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.info-card h3 { margin-top: 0; }
+
+.formula {
+    color: #b5aaff;
+    font-size: 19px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 11px;
+}
+
+select, input {
+    padding: 12px;
+    border: 1px solid #39345f;
+    border-radius: 9px;
+    background: #11162b;
+    color: white;
+    font-size: 14px;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #655cff;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    background: #8178ff;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button.secondary {
+    background: #29304b;
+}
+
+button.green { background: #087e83; }
+button.red { background: #bd465e; }
+
+.state-box {
+    text-align: center;
+    padding: 30px 15px;
+    margin: 22px 0;
+    border-radius: 18px;
+    background: rgba(100,90,255,.08);
+    border: 1px solid rgba(150,140,255,.13);
+    overflow-wrap: anywhere;
+}
+
+.state-value {
+    font-size: clamp(25px,5vw,39px);
+    font-weight: bold;
+    color: #a69fff;
+    margin-top: 14px;
+}
+
+.message {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 11px;
+    background: rgba(255,255,255,.05);
+    color: #c8cbe0;
+    line-height: 1.6;
+    min-height: 48px;
+}
+
+.probability-card {
+    padding: 17px;
+    border-radius: 13px;
+    background: #0b1024;
+    margin-bottom: 12px;
+}
+
+.probability-card strong { color: #a69fff; }
+
+.bar {
+    height: 12px;
+    background: #272c47;
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#655cff,#35d5e8);
+    transition: width .3s;
+}
+
+.history {
+    max-height: 180px;
+    overflow-y: auto;
+    color: #c8cbe0;
+    line-height: 1.9;
+}
+
+.history div {
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.experiment-card {
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px;
+    background: #10162c;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.experiment-card h3 { margin-top: 0; }
+
+.experiment-card p {
+    color: #b9c1d9;
+    line-height: 1.6;
+}
+
+.step-box {
+    padding: 18px;
+    border-radius: 12px;
+    background: #0b1024;
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.step-counter {
+    color: #a69fff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.challenge-result {
+    margin-top: 15px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #0b1024;
+    color: #c8cbe0;
+    line-height: 1.6;
+}
+
+.sphere-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+#blochSphere {
+    width: min(100%,340px);
+    height: auto;
+}
+
+.sphere-text {
+    text-align: center;
+    color: #aab2cc;
+    font-size: 13px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #303650;
+}
+
+th { color: #a69fff; }
+
+.small {
+    font-size: 13px;
+    color: #aab2cc;
+}
+
+@media(max-width:700px) {
+    .grid, .three-grid { grid-template-columns: 1fr; }
+    .panel { padding: 18px; }
+    header h1 { font-size: 25px; }
+    .tabs { gap: 6px; }
+    .tab { padding: 10px; font-size: 12px; }
+    .controls button { flex: 1 1 auto; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div id="labError" role="alert" style="display:none; margin-bottom:16px; padding:12px; border:1px solid #a64c70; border-radius:10px; background:#351a27; color:#fecaca;">
+</div>
+
+<a class="back" href="{{ url_for('dashboard') }}">
+← Back to Dashboard
+</a>
+
+<header>
+    <h1>⚛️ Interactive Quantum Lab</h1>
+    <p>Learn quantum computing through explanations, experiments and simulations.</p>
+    <form class="complete-lab" method="post" action="{{ url_for('complete_quantum_lab') }}">
+        <button type="submit">Mark Quantum Lab Complete</button>
+    </form>
+</header>
+
+<div class="tabs">
+    <button class="tab active" data-tab="learn">📘 Learn</button>
+    <button class="tab" data-tab="simulator">🧪 Simulator</button>
+    <button class="tab" data-tab="bloch">🌐 Bloch Sphere</button>
+    <button class="tab" data-tab="experiments">🔬 Experiments</button>
+    <button class="tab" data-tab="challenges">🏆 Challenges</button>
+</div>
+
+<!-- LEARN SECTION -->
+<section class="section active" id="learn">
+
+<div class="panel">
+    <h2>Understanding Quantum Computing</h2>
+    <p class="muted">
+        Classical computers use bits that are either 0 or 1.
+        Quantum computers use quantum bits called qubits.
+        A qubit can exist in a combination of both basis states
+        until it is measured.
+    </p>
+
+    <div class="formula">
+        |ψ⟩ = α|0⟩ + β|1⟩
+    </div>
+
+    <p class="muted">
+        Here α and β are complex probability amplitudes.
+        Their squared magnitudes must add up to 1:
+    </p>
+
+    <div class="formula">
+        |α|² + |β|² = 1
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Learn Quantum Gates</h2>
+    <p class="muted">
+        Select a gate to learn what it does and see a simple example.
+    </p>
+
+    <div class="controls">
+        <select id="learnGate" onchange="showGateExplanation()">
+            <option value="H">Hadamard Gate (H)</option>
+            <option value="X">Pauli X Gate</option>
+            <option value="Y">Pauli Y Gate</option>
+            <option value="Z">Pauli Z Gate</option>
+            <option value="CNOT">CNOT Gate</option>
+        </select>
+    </div>
+
+    <div class="info-card" style="margin-top:20px">
+        <h3 id="gateTitle">Hadamard Gate (H)</h3>
+        <p class="muted" id="gateDescription"></p>
+        <div class="formula" id="gateFormula"></div>
+        <p class="muted" id="gateExample"></p>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="info-card">
+        <h3>Superposition</h3>
+        <p class="muted">
+            A qubit can be in a combination of |0⟩ and |1⟩.
+            The Hadamard gate can create an equal superposition
+            from |0⟩.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Measurement</h3>
+        <p class="muted">
+            Measurement produces a classical outcome.
+            The probability of each outcome depends on the
+            squared magnitude of its amplitude.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Quantum Phase</h3>
+        <p class="muted">
+            Phase is part of a quantum amplitude.
+            Relative phase can affect interference even
+            when measurement probabilities are unchanged.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <h3>Entanglement</h3>
+        <p class="muted">
+            Entangled qubits have a shared quantum state
+            that cannot be described as separate independent
+            qubit states.
+        </p>
+    </div>
+</div>
+
+</section>
+
+<!-- SIMULATOR SECTION -->
+<section class="section" id="simulator">
+
+<div class="panel">
+    <h2>Qubit Simulator</h2>
+    <p class="muted">
+        Choose one or two qubits, apply quantum gates and
+        observe the resulting state.
+    </p>
+
+    <div class="controls">
+        <label for="qubitMode">Number of qubits:</label>
+        <select id="qubitMode" onchange="changeMode()">
+            <option value="1">1 Qubit</option>
+            <option value="2">2 Qubits</option>
+        </select>
+
+        <label for="targetQubit">Target:</label>
+        <select id="targetQubit">
+            <option value="0">Qubit 0</option>
+            <option value="1">Qubit 1</option>
+        </select>
+    </div>
+
+    <div class="state-box">
+        <div>Current Quantum State</div>
+        <div class="state-value" id="liveState">|0⟩</div>
+    </div>
+
+    <h3>Apply Quantum Gates</h3>
+
+    <div class="controls">
+        <button onclick="applyGate('H')">H — Hadamard</button>
+        <button onclick="applyGate('X')">X — NOT</button>
+        <button onclick="applyGate('Y')">Y Gate</button>
+        <button onclick="applyGate('Z')">Z Gate</button>
+        <button class="green" onclick="applyCNOT()">CNOT (0 → 1)</button>
+        <button class="green" onclick="applyReverseCNOT()">CNOT (1 → 0)</button>
+        <button class="secondary" onclick="undoGate()">Undo</button>
+        <button class="red" onclick="resetSimulator()">Reset</button>
+    </div>
+
+    <div class="message" id="simMessage">
+        Ready for a quantum experiment.
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Measurement Probabilities</h2>
+    <div id="probabilityList"></div>
+
+    <div class="controls">
+        <button class="green" onclick="measureOnce()">Measure Once</button>
+        <button onclick="runShots()">Run 100 Measurements</button>
+    </div>
+
+    <div class="message" id="measurementResult">
+        No measurements yet.
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Experiment History</h2>
+    <div class="history" id="history">
+        <div>Lab initialized with |0⟩.</div>
+    </div>
+</div>
+
+</section>
+
+<!-- BLOCH SPHERE SECTION -->
+<section class="section" id="bloch">
+
+<div class="panel">
+    <h2>Bloch Sphere Visualization</h2>
+    <p class="muted">
+        The Bloch sphere represents the state of a single qubit.
+        Its surface represents pure states. The center represents
+        the maximally mixed state of a qubit.
+    </p>
+
+    <div class="sphere-wrap">
+        <svg id="blochSphere" viewBox="0 0 340 300"
+             role="img" aria-label="Bloch sphere showing qubit state">
+
+            <circle cx="170" cy="145" r="105"
+                    fill="rgba(101,92,255,.08)"
+                    stroke="#7770ce" stroke-width="2"/>
+
+            <ellipse cx="170" cy="145" rx="105" ry="34"
+                     fill="none" stroke="#5c668d"
+                     stroke-width="1.5"/>
+
+            <ellipse cx="170" cy="145" rx="34" ry="105"
+                     fill="none" stroke="#5c668d"
+                     stroke-width="1.5"/>
+
+            <line x1="55" y1="145" x2="285" y2="145"
+                  stroke="#aab2cc" stroke-width="1.5"/>
+
+            <line x1="170" y1="260" x2="170" y2="20"
+                  stroke="#aab2cc" stroke-width="1.5"/>
+
+            <line x1="95" y1="220" x2="245" y2="70"
+                  stroke="#68749b" stroke-width="1"
+                  stroke-dasharray="4 4"/>
+
+            <text x="170" y="13" fill="white"
+                  text-anchor="middle">|0⟩</text>
+
+            <text x="170" y="285" fill="white"
+                  text-anchor="middle">|1⟩</text>
+
+            <text x="295" y="150" fill="white">+X</text>
+            <text x="35" y="150" fill="white">-X</text>
+            <text x="250" y="64" fill="white">+Y</text>
+
+            <line id="blochVector"
+                  x1="170" y1="145" x2="170" y2="40"
+                  stroke="#ffbd69" stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <circle id="blochDot" cx="170" cy="40" r="8"
+                    fill="#ffbd69" stroke="white"
+                    stroke-width="2"/>
+
+            <circle cx="170" cy="145" r="3" fill="white"/>
+        </svg>
+    </div>
+
+    <div class="sphere-text" id="blochDescription">
+        Initial state |0⟩
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+        <div class="info-card">
+            <h3>X coordinate</h3>
+            <div class="formula" id="blochX">0.000</div>
+        </div>
+        <div class="info-card">
+            <h3>Y coordinate</h3>
+            <div class="formula" id="blochY">0.000</div>
+        </div>
+        <div class="info-card">
+            <h3>Z coordinate</h3>
+            <div class="formula" id="blochZ">1.000</div>
+        </div>
+        <div class="info-card">
+            <h3>State purity</h3>
+            <div class="formula" id="blochPurity">1.000</div>
+        </div>
+    </div>
+
+    <p class="small">
+        For a two-qubit state, the sphere shows the reduced state
+        of Qubit 0. An entangled qubit can appear inside the sphere.
+    </p>
+</div>
+
+</section>
+
+<!-- EXPERIMENTS SECTION -->
+<section class="section" id="experiments">
+
+<div class="panel">
+    <h2>Guided Quantum Experiments</h2>
+    <p class="muted">
+        Choose an experiment. Read the instructions and load
+        the circuit directly into the simulator.
+    </p>
+
+    <div class="experiment-card">
+        <h3>🔬 Experiment 1: Superposition</h3>
+        <p><strong>Level:</strong> Beginner</p>
+        <p>
+            Objective: Create an equal superposition using
+            a Hadamard gate.
+        </p>
+        <p class="formula">H|0⟩ = (|0⟩ + |1⟩)/√2</p>
+        <p>Expected result: 50% |0⟩ and 50% |1⟩.</p>
+        <button onclick="loadExperiment('superposition')">
+            Load Experiment
+        </button>
+    </div>
+
+    <div class="experiment-card">
+        <h3>🔬 Experiment 2: Bit Flip</h3>
+        <p><strong>Level:</strong> Beginner</p>
+        <p>
+            Objective: Change the qubit from |0⟩ to |1⟩
+            using the Pauli X gate.
+        </p>
+        <p class="formula">X|0⟩ = |1⟩</p>
+        <p>Expected result: 100% |1⟩.</p>
+        <button onclick="loadExperiment('bitflip')">
+            Load Experiment
+        </button>
+    </div>
+
+    <div class="experiment-card">
+        <h3>🔬 Experiment 3: Phase Flip</h3>
+        <p><strong>Level:</strong> Intermediate</p>
+        <p>
+            Objective: Create a superposition and change its
+            relative phase using the Z gate.
+        </p>
+        <p class="formula">ZH|0⟩ = (|0⟩ − |1⟩)/√2</p>
+        <p>
+            Expected result: Equal probabilities with a
+            negative relative phase.
+        </p>
+        <button onclick="loadExperiment('phaseflip')">
+            Load Experiment
+        </button>
+    </div>
+
+    <div class="experiment-card">
+        <h3>🔬 Experiment 4: Quantum Entanglement</h3>
+        <p><strong>Level:</strong> Advanced</p>
+        <p>
+            Objective: Create a Bell state using a Hadamard
+            gate and CNOT gate.
+        </p>
+        <p class="formula">
+            (|00⟩ + |11⟩)/√2
+        </p>
+        <p>
+            Expected result: 50% |00⟩ and 50% |11⟩.
+        </p>
+        <button onclick="loadExperiment('entanglement')">
+            Load Experiment
+        </button>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Experiment Instructions</h2>
+    <div id="experimentGuide" class="step-box">
+        Select an experiment above to view its step-by-step instructions.
+    </div>
+</div>
+
+</section>
+
+<!-- CHALLENGES SECTION -->
+<section class="section" id="challenges">
+
+<div class="panel">
+    <h2>Quantum Practice Challenges</h2>
+    <p class="muted">
+        Build the requested state in the simulator, then check your answer.
+    </p>
+
+    <div class="controls">
+        <select id="challengeSelect" onchange="showChallenge()">
+            <option value="0">Challenge 1 — Create |1⟩</option>
+            <option value="1">Challenge 2 — Create Superposition</option>
+            <option value="2">Challenge 3 — Create a Bell State</option>
+            <option value="3">Challenge 4 — Phase Flip</option>
+        </select>
+        <button onclick="showChallenge()">Show Challenge</button>
+    </div>
+
+    <div class="info-card" style="margin-top:20px">
+        <h3 id="challengeTitle">Challenge 1</h3>
+        <p class="muted" id="challengeDescription"></p>
+        <p class="formula" id="challengeTarget"></p>
+    </div>
+
+    <div class="controls" style="margin-top:20px">
+        <button class="green" onclick="checkChallenge()">
+            Check My Answer
+        </button>
+        <button class="secondary" onclick="loadChallenge()">
+            Load Example Solution
+        </button>
+    </div>
+
+    <div class="challenge-result" id="challengeResult">
+        Complete the challenge in the Simulator, then check your answer.
+    </div>
+
+    <h3>Completed Challenges</h3>
+    <div class="formula" id="challengeScore">0 / 4</div>
+</div>
+
+</section>
+
+</div>
+
+<script>
+/* ---------------- NAVIGATION ---------------- */
+
+document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+
+        button.classList.add("active");
+        document.getElementById(button.dataset.tab).classList.add("active");
+    });
+});
+
+function openSection(name) {
+    document.querySelectorAll(".tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.tab === name);
+    });
+
+    document.querySelectorAll(".section").forEach(s => {
+        s.classList.toggle("active", s.id === name);
+    });
+}
+
+/* ---------------- COMPLEX NUMBER HELPERS ---------------- */
+
+function C(r=0,i=0) {
+    return {r:r, i:i};
+}
+
+function cAdd(a,b) {
+    return C(a.r+b.r, a.i+b.i);
+}
+
+function cSub(a,b) {
+    return C(a.r-b.r, a.i-b.i);
+}
+
+function cMul(a,b) {
+    return C(a.r*b.r-a.i*b.i, a.r*b.i+a.i*b.r);
+}
+
+function cScale(a,n) {
+    return C(a.r*n,a.i*n);
+}
+
+function cConj(a) {
+    return C(a.r,-a.i);
+}
+
+function cAbs2(a) {
+    return a.r*a.r+a.i*a.i;
+}
+
+function cFormat(a) {
+    let r = Math.abs(a.r)<0.00001 ? 0 : a.r;
+    let i = Math.abs(a.i)<0.00001 ? 0 : a.i;
+
+    if(i===0) return r.toFixed(3);
+    if(r===0) return i.toFixed(3)+"i";
+
+    return r.toFixed(3)+(i>=0?" + ":" - ")+Math.abs(i).toFixed(3)+"i";
+}
+
+/* ---------------- QUANTUM STATE ---------------- */
+
+let qubits = 1;
+let state = [C(1),C(0),C(0),C(0)];
+let history = [];
+let completedChallenges = new Set();
+
+const gateMatrices = {
+    H: [
+        [C(1/Math.sqrt(2)),C(1/Math.sqrt(2))],
+        [C(1/Math.sqrt(2)),C(-1/Math.sqrt(2))]
+    ],
+    X: [
+        [C(0),C(1)],
+        [C(1),C(0)]
+    ],
+    Y: [
+        [C(0),C(0,-1)],
+        [C(0,1),C(0)]
+    ],
+    Z: [
+        [C(1),C(0)],
+        [C(0),C(-1)]
+    ]
+};
+
+function initialState() {
+    return [C(1),C(0),C(0),C(0)];
+}
+
+function saveHistory() {
+    history.push({
+        state: state.map(v=>C(v.r,v.i)),
+        qubits: qubits
+    });
+}
+
+function applySingle(gate,target) {
+    const matrix = gateMatrices[gate];
+
+    let result = state.map(v=>C(v.r,v.i));
+
+    const pairs = target===0 ? [[0,2],[1,3]] : [[0,1],[2,3]];
+
+    pairs.forEach(([i,j]) => {
+        const a = state[i];
+        const b = state[j];
+
+        result[i] = cAdd(cMul(matrix[0][0],a),cMul(matrix[0][1],b));
+        result[j] = cAdd(cMul(matrix[1][0],a),cMul(matrix[1][1],b));
+    });
+
+    state = result;
+}
+
+function applyControlledNot(control,target) {
+    let result = state.map(v=>C(v.r,v.i));
+
+    if(control===0 && target===1) {
+        [result[2],result[3]] = [result[3],result[2]];
+    } else if(control===1 && target===0) {
+        [result[1],result[3]] = [result[3],result[1]];
+    }
+
+    state = result;
+}
+
+function normalizeState() {
+    const norm = Math.sqrt(state.reduce((sum,v)=>sum+cAbs2(v),0));
+
+    if(norm>0) state = state.map(v=>cScale(v,1/norm));
+}
+
+function getIndices() {
+    return qubits===1 ? [0,2] : [0,1,2,3];
+}
+
+function probabilities() {
+    return getIndices().map(index=>cAbs2(state[index]));
+}
+
+function basisName(index) {
+    return qubits===1 ? (index===0?"|0⟩":"|1⟩") :
+        ["|00⟩","|01⟩","|10⟩","|11⟩"][index];
+}
+
+function stateText() {
+    const indices = getIndices();
+
+    const terms = indices
+        .filter(i=>cAbs2(state[i])>1e-9)
+        .map(i=>"("+cFormat(state[i])+")"+basisName(i));
+
+    return terms.length ? terms.join(" + ") : "Zero state";
+}
+
+function showMessage(text) {
+    document.getElementById("simMessage").textContent=text;
+}
+
+function logAction(text) {
+    const item=document.createElement("div");
+    item.textContent="• "+text;
+
+    const box=document.getElementById("history");
+    box.prepend(item);
+
+    while(box.children.length>20) box.removeChild(box.lastChild);
+}
+
+function renderSimulator() {
+    document.getElementById("liveState").textContent=stateText();
+
+    const box=document.getElementById("probabilityList");
+    box.innerHTML="";
+
+    probabilities().forEach((p,i)=>{
+        const index=getIndices()[i];
+        const percentage=p*100;
+
+        const card=document.createElement("div");
+        card.className="probability-card";
+
+        const title=document.createElement("strong");
+        title.textContent=basisName(index);
+
+        const value=document.createElement("span");
+        value.textContent="  "+percentage.toFixed(2)+"%";
+
+        const bar=document.createElement("div");
+        bar.className="bar";
+
+        const fill=document.createElement("div");
+        fill.className="fill";
+        fill.style.width=percentage+"%";
+
+        bar.appendChild(fill);
+        card.append(title,value,bar);
+        box.appendChild(card);
+    });
+
+    updateBloch();
+}
+
+function changeMode() {
+    qubits=Number(document.getElementById("qubitMode").value);
+    state=initialState();
+    history=[];
+
+    document.getElementById("targetQubit").value="0";
+    document.getElementById("targetQubit").options[1].disabled=(qubits===1);
+
+    document.getElementById("measurementResult").textContent="No measurements yet.";
+
+    renderSimulator();
+    showMessage("Changed to "+qubits+" qubit mode. State reset.");
+    logAction("Changed to "+qubits+" qubit mode.");
+}
+
+function applyGate(gate) {
+    const target=Number(document.getElementById("targetQubit").value);
+
+    if(qubits===1 && target===1) {
+        showMessage("Qubit 1 is unavailable in one-qubit mode.");
+        return;
+    }
+
+    saveHistory();
+    applySingle(gate,target);
+    normalizeState();
+
+    renderSimulator();
+    showMessage(gate+" gate applied to Qubit "+target+".");
+    logAction(gate+" gate applied to Qubit "+target+".");
+}
+
+function applyCNOT() {
+    if(qubits!==2) {
+        showMessage("Switch to two-qubit mode to use CNOT.");
+        return;
+    }
+
+    saveHistory();
+    applyControlledNot(0,1);
+    renderSimulator();
+    showMessage("CNOT applied: Qubit 0 controls Qubit 1.");
+    logAction("CNOT (0 → 1) applied.");
+}
+
+function applyReverseCNOT() {
+    if(qubits!==2) {
+        showMessage("Switch to two-qubit mode to use CNOT.");
+        return;
+    }
+
+    saveHistory();
+    applyControlledNot(1,0);
+    renderSimulator();
+    showMessage("CNOT applied: Qubit 1 controls Qubit 0.");
+    logAction("CNOT (1 → 0) applied.");
+}
+
+function undoGate() {
+    if(history.length===0) {
+        showMessage("There are no previous operations to undo.");
+        return;
+    }
+
+    const previous=history.pop();
+    state=previous.state;
+    qubits=previous.qubits;
+
+    document.getElementById("qubitMode").value=String(qubits);
+    document.getElementById("targetQubit").options[1].disabled=(qubits===1);
+
+    renderSimulator();
+    showMessage("Last operation undone.");
+    logAction("Last operation undone.");
+}
+
+function resetSimulator() {
+    saveHistory();
+    state=initialState();
+
+    document.getElementById("measurementResult").textContent="No measurements yet.";
+
+    renderSimulator();
+    showMessage("Qubit state reset to |0⟩.");
+    logAction("Simulator reset.");
+}
+
+/* ---------------- MEASUREMENT ---------------- */
+
+function sampleOutcome() {
+    const ps=probabilities();
+    const random=Math.random();
+    let total=0;
+
+    for(let i=0;i<ps.length;i++) {
+        total+=ps[i];
+
+        if(random<total) return i;
+    }
+
+    return ps.length-1;
+}
+
+function collapseTo(index) {
+    const basisIndex=getIndices()[index];
+    state=state.map(()=>C(0));
+    state[basisIndex]=C(1);
+}
+
+function measureOnce() {
+    const outcome=sampleOutcome();
+
+    saveHistory();
+    collapseTo(outcome);
+    renderSimulator();
+
+    const result=basisName(getIndices()[outcome]);
+
+    document.getElementById("measurementResult").textContent=
+        "Measurement result: "+result+". The state has collapsed to this basis state.";
+
+    logAction("Measurement produced "+result+".");
+}
+
+function runShots() {
+    const ps=probabilities();
+    const counts=ps.map(()=>0);
+    const shots=100;
+
+    for(let i=0;i<shots;i++) {
+        let random=Math.random();
+        let total=0;
+
+        for(let j=0;j<ps.length;j++) {
+            total+=ps[j];
+
+            if(random<total) {
+                counts[j]++;
+                break;
+            }
+        }
+    }
+
+    let output="Results from "+shots+" independent measurements: ";
+
+    counts.forEach((count,i)=>{
+        output+=basisName(getIndices()[i])+" = "+count+" ("+
+            (count/shots*100).toFixed(0)+"%), ";
+    });
+
+    document.getElementById("measurementResult").textContent=output;
+    logAction("Completed 100 measurement shots.");
+}
+
+/* ---------------- BLOCH SPHERE ---------------- */
+
+function updateBloch() {
+    const a=state[0], b=state[2];
+    const c=state[1], d=state[3];
+
+    // Reduced density matrix of Qubit 0.
+    const rho01=cAdd(cMul(a,cConj(b)),cMul(c,cConj(d)));
+
+    const p0=cAbs2(a)+cAbs2(b);
+    const p1=cAbs2(c)+cAbs2(d);
+
+    const x=2*rho01.r;
+    const y=-2*rho01.i;
+    const z=p0-p1;
+
+    const purity=(1+x*x+y*y+z*z)/2;
+
+    const blochX=document.getElementById("blochX");
+    const blochY=document.getElementById("blochY");
+    const blochZ=document.getElementById("blochZ");
+    const blochPurity=document.getElementById("blochPurity");
+    if(blochX) blochX.textContent=x.toFixed(3);
+    if(blochY) blochY.textContent=y.toFixed(3);
+    if(blochZ) blochZ.textContent=z.toFixed(3);
+    if(blochPurity) blochPurity.textContent=purity.toFixed(3);
+
+    // Simple 3D-style projection.
+    const cx=170, cy=145, radius=100;
+
+    const px=cx+radius*x*0.85+radius*y*0.35;
+    const py=cy-radius*z*0.85+radius*y*0.15;
+
+    const vector=document.getElementById("blochVector");
+    if(vector) vector.setAttribute("x2",px);
+
+    const dot=document.getElementById("blochDot");
+    if(dot) {
+        dot.setAttribute("cx",px);
+        dot.setAttribute("cy",py);
+    }
+
+    const description=document.getElementById("blochDescription");
+    if(description) {
+        description.textContent=
+            qubits===2
+            ? "Bloch representation of the reduced state of Qubit 0."
+            : "Bloch representation of the current single-qubit state.";
+    }
+}
+
+/* ---------------- GATE EXPLANATIONS ---------------- */
+
+const gateInfo={
+    H:{
+        title:"Hadamard Gate (H)",
+        description:"The Hadamard gate creates or transforms superposition. It changes computational basis states into equal superpositions.",
+        formula:"H = 1/√2 [ [1, 1], [1, -1] ]",
+        example:"Example: H|0⟩ = (|0⟩ + |1⟩)/√2. Both measurement outcomes have 50% probability."
+    },
+    X:{
+        title:"Pauli X Gate",
+        description:"The X gate behaves like a classical NOT operation. It exchanges |0⟩ and |1⟩.",
+        formula:"X = [ [0, 1], [1, 0] ]",
+        example:"Example: X|0⟩ = |1⟩. Measuring the result gives |1⟩ with 100% probability."
+    },
+    Y:{
+        title:"Pauli Y Gate",
+        description:"The Y gate changes the basis state and introduces a complex phase.",
+        formula:"Y = [ [0, -i], [i, 0] ]",
+        example:"Example: Y|0⟩ = i|1⟩. The global phase does not change its measurement probability."
+    },
+    Z:{
+        title:"Pauli Z Gate",
+        description:"The Z gate changes the sign of the |1⟩ amplitude while leaving |0⟩ unchanged.",
+        formula:"Z = [ [1, 0], [0, -1] ]",
+        example:"Example: Z|1⟩ = -|1⟩. This phase change becomes observable through interference."
+    },
+    CNOT:{
+        title:"Controlled NOT Gate",
+        description:"CNOT flips the target qubit only when the control qubit is in state |1⟩.",
+        formula:"|00⟩ → |00⟩; |10⟩ → |11⟩",
+        example:"Applying H to the control followed by CNOT can create the Bell state (|00⟩ + |11⟩)/√2."
+    }
+};
+
+function showGateExplanation() {
+    const info=gateInfo[document.getElementById("learnGate").value];
+
+    document.getElementById("gateTitle").textContent=info.title;
+    document.getElementById("gateDescription").textContent=info.description;
+    document.getElementById("gateFormula").textContent=info.formula;
+    document.getElementById("gateExample").textContent=info.example;
+}
+
+/* ---------------- GUIDED EXPERIMENTS ---------------- */
+
+const experimentInfo={
+    superposition:{
+        title:"Superposition Experiment",
+        steps:[
+            "Start with one qubit in the initial state |0⟩.",
+            "Select the Hadamard gate H.",
+            "Apply H to Qubit 0.",
+            "Observe the state and its 50% / 50% measurement probabilities."
+        ],
+        mode:1,
+        gates:[["H",0]]
+    },
+    bitflip:{
+        title:"Bit Flip Experiment",
+        steps:[
+            "Start with the initial state |0⟩.",
+            "Select the Pauli X gate.",
+            "Apply X to Qubit 0.",
+            "Observe that the state changes to |1⟩."
+        ],
+        mode:1,
+        gates:[["X",0]]
+    },
+    phaseflip:{
+        title:"Phase Flip Experiment",
+        steps:[
+            "Start with |0⟩.",
+            "Apply the Hadamard gate H.",
+            "Apply the Pauli Z gate.",
+            "Compare the final relative phase with the positive superposition."
+        ],
+        mode:1,
+        gates:[["H",0],["Z",0]]
+    },
+    entanglement:{
+        title:"Quantum Entanglement Experiment",
+        steps:[
+            "Switch to two-qubit mode. The starting state is |00⟩.",
+            "Apply H to Qubit 0.",
+            "Apply CNOT with Qubit 0 as control and Qubit 1 as target.",
+            "Observe the Bell state. Only |00⟩ and |11⟩ have non-zero probabilities."
+        ],
+        mode:2,
+        gates:[["H",0],["CNOT",0,1]]
+    }
+};
+
+function loadExperiment(name) {
+    const experiment=experimentInfo[name];
+
+    qubits=experiment.mode;
+    state=initialState();
+    history=[];
+
+    document.getElementById("qubitMode").value=String(qubits);
+    document.getElementById("targetQubit").value="0";
+    document.getElementById("targetQubit").options[1].disabled=(qubits===1);
+
+    experiment.gates.forEach(gate=>{
+        if(gate[0]==="CNOT") {
+            applyControlledNot(gate[1],gate[2]);
+        } else {
+            applySingle(gate[0],gate[1]);
+        }
+    });
+
+    normalizeState();
+    renderSimulator();
+
+    document.getElementById("simMessage").textContent=
+        experiment.title+" loaded. Explore the resulting quantum state.";
+
+    const guide=document.getElementById("experimentGuide");
+    guide.innerHTML="";
+
+    const title=document.createElement("h3");
+    title.textContent=experiment.title;
+    guide.appendChild(title);
+
+    experiment.steps.forEach((step,i)=>{
+        const p=document.createElement("p");
+        p.textContent=(i+1)+". "+step;
+        guide.appendChild(p);
+    });
+
+    openSection("simulator");
+    logAction(experiment.title+" loaded.");
+}
+
+/* ---------------- CHALLENGES ---------------- */
+
+const challenges=[
+    {
+        title:"Challenge 1 — Create |1⟩",
+        description:"Starting from |0⟩, use a quantum gate to produce |1⟩.",
+        target:"Expected state: |1⟩",
+        mode:1,
+        gates:[["X",0]]
+    },
+    {
+        title:"Challenge 2 — Create Superposition",
+        description:"Create an equal superposition of |0⟩ and |1⟩.",
+        target:"Expected state: (|0⟩ + |1⟩)/√2",
+        mode:1,
+        gates:[["H",0]]
+    },
+    {
+        title:"Challenge 3 — Create a Bell State",
+        description:"Use two qubits to create an entangled Bell state.",
+        target:"Expected state: (|00⟩ + |11⟩)/√2",
+        mode:2,
+        gates:[["H",0],["CNOT",0,1]]
+    },
+    {
+        title:"Challenge 4 — Phase Flip",
+        description:"Create a negative relative phase superposition.",
+        target:"Expected state: (|0⟩ − |1⟩)/√2",
+        mode:1,
+        gates:[["H",0],["Z",0]]
+    }
+];
+
+function showChallenge() {
+    const index=Number(document.getElementById("challengeSelect").value);
+    const c=challenges[index];
+
+    document.getElementById("challengeTitle").textContent=c.title;
+    document.getElementById("challengeDescription").textContent=c.description;
+    document.getElementById("challengeTarget").textContent=c.target;
+}
+
+function loadChallenge() {
+    const index=Number(document.getElementById("challengeSelect").value);
+    loadExperiment(["bitflip","superposition","entanglement","phaseflip"][index]);
+
+    document.getElementById("challengeResult").textContent=
+        "Example solution loaded. Review the circuit and state.";
+}
+
+function checkChallenge() {
+    const index=Number(document.getElementById("challengeSelect").value);
+    const c=challenges[index];
+
+    if(qubits!==c.mode) {
+        document.getElementById("challengeResult").textContent=
+            "Incorrect mode. Switch to "+c.mode+" qubit mode and try again.";
+        return;
+    }
+
+    const expected=initialState();
+
+    c.gates.forEach(gate=>{
+        if(gate[0]==="CNOT") {
+            const old=state;
+            // Build the expected state independently.
+            const temp=expected.slice();
+            if(gate[1]===0) [temp[2],temp[3]]=[temp[3],temp[2]];
+            else [temp[1],temp[3]]=[temp[3],temp[1]];
+            for(let i=0;i<4;i++) expected[i]=temp[i];
+        } else {
+            const matrix=gateMatrices[gate[0]];
+            const target=gate[1];
+            const pairs=target===0?[[0,2],[1,3]]:[[0,1],[2,3]];
+
+            pairs.forEach(([i,j])=>{
+                const a=expected[i], b=expected[j];
+                expected[i]=cAdd(cMul(matrix[0][0],a),cMul(matrix[0][1],b));
+                expected[j]=cAdd(cMul(matrix[1][0],a),cMul(matrix[1][1],b));
+            });
+        }
+    });
+
+    // Compare physical states, ignoring an overall global phase.
+    let overlap=C(0);
+
+    for(let i=0;i<4;i++) {
+        overlap=cAdd(overlap,cMul(cConj(expected[i]),state[i]));
+    }
+
+    const fidelity=cAbs2(overlap);
+    const result=document.getElementById("challengeResult");
+
+    if(fidelity>0.999) {
+        completedChallenges.add(index);
+        result.textContent=
+            "✓ Correct! Your quantum state matches the target state. Fidelity: "+
+            (fidelity*100).toFixed(2)+"%.";
+    } else {
+        result.textContent=
+            "Not quite. Your state does not match the target yet. Fidelity: "+
+            (fidelity*100).toFixed(2)+"%. Review the experiment and try again.";
+    }
+
+    document.getElementById("challengeScore").textContent=
+        completedChallenges.size+" / 4";
+}
+
+/* ---------------- INITIALIZE ---------------- */
+
+window.addEventListener("error", function(event) {
+    const banner=document.getElementById("labError");
+    if(banner) {
+        banner.style.display="block";
+        banner.textContent="The lab encountered a browser error: "+event.message;
+    }
+});
+
+try {
+    showGateExplanation();
+} catch(error) {
+    console.warn("Gate explanation initialization failed", error);
+}
+
+try {
+    showChallenge();
+} catch(error) {
+    console.warn("Challenge initialization failed", error);
+}
+
+try {
+    renderSimulator();
+} catch(error) {
+    const banner=document.getElementById("labError");
+    if(banner) {
+        banner.style.display="block";
+        banner.textContent="The simulator could not initialize: "+error.message;
+    }
+}
+</script>
+
+</body>
+</html>

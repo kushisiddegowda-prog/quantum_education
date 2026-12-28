@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Learning Progress</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:Arial;
+    background:#050816;
+    color:white;
+}
+
+.container {
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    padding:50px 0;
+}
+
+.module {
+    padding:25px;
+    margin:20px 0;
+    border-radius:18px;
+    background:rgba(255,255,255,.05);
+}
+
+.bar {
+    height:12px;
+    margin-top:15px;
+    background:#20243a;
+    border-radius:20px;
+}
+
+.fill {
+    height:100%;
+    background:linear-gradient(90deg,#675cff,#a855f7);
+    border-radius:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="{{ url_for('dashboard') }}">
+← Dashboard
+</a>
+
+<h1>📈 Learning Progress</h1>
+
+
+<div class="module">
+
+<h2>Quantum Basics</h2>
+
+<p>Completed: 85%</p>
+
+<div class="bar">
+<div class="fill" style="width:85%"></div>
+</div>
+
+</div>
+
+
+<div class="module">
+
+<h2>Superposition</h2>
+
+<p>Completed: 70%</p>
+
+<div class="bar">
+<div class="fill" style="width:70%"></div>
+</div>
+
+</div>
+
+
+<div class="module">
+
+<h2>Quantum Gates</h2>
+
+<p>Completed: 45%</p>
+
+<div class="bar">
+<div class="fill" style="width:45%"></div>
+</div>
+
+</div>
+
+
+<div class="module">
+
+<h2>Overall Progress</h2>
+
+<p>67%</p>
+
+<div class="bar">
+<div class="fill" style="width:67%"></div>
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

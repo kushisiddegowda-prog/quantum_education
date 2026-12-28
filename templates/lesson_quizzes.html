@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson Quizzes | Quantum Education</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; font-family: Arial, sans-serif; color: #eef2ff; background: radial-gradient(circle at 15% 15%, rgba(100,90,255,.18), transparent 30%), #050816; }
+        nav { min-height: 72px; padding: 15px 7%; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; border-bottom: 1px solid #26324a; background: #090d20; }
+        nav strong { font-size: 20px; }
+        nav a { color: #dbeafe; text-decoration: none; font-weight: bold; }
+        main { width: 90%; max-width: 1100px; margin: 35px auto 60px; }
+        .intro { color: #aab4cf; line-height: 1.6; margin: 8px 0 24px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .quiz-card { padding: 20px; border: 1px solid #26324a; border-radius: 14px; background: #111827; }
+        .course { color: #a5b4fc; font-size: 13px; font-weight: bold; }
+        .quiz-card h2 { font-size: 18px; margin: 8px 0 18px; line-height: 1.4; }
+        .quiz-card a { display: inline-block; padding: 11px 14px; border-radius: 9px; background: #087e83; color: white; text-decoration: none; font-weight: bold; }
+        .count { display: inline-block; margin-left: 8px; color: #86efac; font-size: 12px; }
+    </style>
+</head>
+<body>
+<nav>
+    <strong>Quantum Education Quizzes</strong>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        &nbsp;&nbsp;
+        <a href="{{ url_for('courses') }}">Courses</a>
+    </div>
+</nav>
+<main>
+    <h1>Choose a Lesson Quiz</h1>
+    <p class="intro">Every lesson has its own quiz with 5 questions. Score 4/5 or higher to complete the lesson.</p>
+    {% if quiz_items %}
+    <section class="grid">
+        {% for item in quiz_items %}
+        <article class="quiz-card">
+            <div class="course">{{ item.course_title }}</div>
+            <h2>{{ item.lesson_title }}</h2>
+            <a href="{{ url_for('lesson_quiz', slug=item.slug, lesson_index=item.lesson_index) }}">
+                Take 5-Question Quiz
+            </a>
+            <span class="count">5 Questions</span>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <p>No lesson quizzes are available.</p>
+    {% endif %}
+</main>
+</body>
+</html>

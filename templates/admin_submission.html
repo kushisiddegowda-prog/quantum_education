@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Submissions</title>
+
+    <style>
+        body {
+            background: #050816;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 35px;
+        }
+
+        .container { max-width: 1000px; margin: auto; }
+
+        .card {
+            background: #151c32;
+            border: 1px solid #303957;
+            border-radius: 14px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        p { color: #b6bfd8; line-height: 1.6; }
+
+        a { color: #aaa5ff; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Submissions</h1>
+
+    <h2>{{ assignment.title }}</h2>
+
+    <p>
+        Due: {{ assignment.due_date.strftime('%d %B %Y') }}
+    </p>
+
+    {% for submission in submissions %}
+
+    <div class="card">
+
+        <h3>{{ submission.full_name }}</h3>
+
+        <p>{{ submission.email }}</p>
+
+        <p><strong>Answer:</strong></p>
+
+        <p>{{ submission.answer }}</p>
+
+        <p>
+            Submitted:
+            {{ submission.submitted_at.strftime('%d %B %Y, %I:%M %p') }}
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <div class="card">
+        No students have submitted this assignment yet.
+    </div>
+
+    {% endfor %}
+
+    <a href="{{ url_for('admin_assignments') }}">
+        ← Back to Admin Assignments
+    </a>
+
+</div>
+
+</body>
+</html>

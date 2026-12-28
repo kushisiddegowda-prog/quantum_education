@@ -1,0 +1,165 @@
+
+/* =====================================
+   QUANTUM EDUCATION - DARK THEME
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #090d1b;
+    --surface: #11182b;
+    --card: #171f36;
+    --card-hover: #202b47;
+    --purple: #7957ff;
+    --purple-light: #a78bfa;
+    --white: #f5f5ff;
+    --muted: #a6b1c9;
+    --border: #293653;
+}
+
+html {
+    min-height: 100%;
+    background: var(--background);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background) !important;
+    color: var(--white) !important;
+    font-family: Arial, sans-serif;
+}
+
+/* Headings and text */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--white) !important;
+}
+
+p, label, small {
+    color: var(--muted);
+}
+
+/* Navigation and header */
+header, nav, .navbar {
+    background: var(--surface) !important;
+    color: var(--white) !important;
+    border-color: var(--border) !important;
+}
+
+nav a, .navbar a {
+    color: var(--white) !important;
+    text-decoration: none;
+}
+
+nav a:hover, .navbar a:hover {
+    color: var(--purple-light) !important;
+}
+
+/* Cards and containers */
+.card,
+.course-card,
+.dashboard-card,
+.box,
+.content-card {
+    background: var(--card) !important;
+    color: var(--white) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+
+.card:hover,
+.course-card:hover,
+.dashboard-card:hover {
+    background: var(--card-hover) !important;
+    border-color: var(--purple) !important;
+}
+
+/* Buttons */
+button,
+.btn,
+input[type="submit"] {
+    background: var(--purple) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover {
+    background: #927cff !important;
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+    background: #10182c !important;
+    color: var(--white) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8995b0;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--purple) !important;
+}
+
+/* Links */
+a {
+    color: var(--purple-light);
+}
+
+/* Tables */
+table {
+    background: var(--surface) !important;
+    color: var(--white) !important;
+}
+
+th, td {
+    border-color: var(--border) !important;
+    color: var(--white);
+}
+
+/* Progress bars */
+.progress {
+    background: #303b55 !important;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #6246ea, #a78bfa) !important;
+}
+
+/* Footer */
+footer {
+    background: var(--surface) !important;
+    color: var(--muted) !important;
+    border-color: var(--border) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #51418f;
+    border-radius: 10px;
+}

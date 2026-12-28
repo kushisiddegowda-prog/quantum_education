@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Lessons | Quantum Education</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(100,90,255,.18), transparent 30%),
+                radial-gradient(circle at 85% 75%, rgba(0,220,255,.10), transparent 30%),
+                #050816;
+            color: #ffffff;
+        }
+
+        header {
+            background: rgba(5,8,22,.95);
+            color: white;
+            padding: 25px 7%;
+            border-bottom: 1px solid rgba(255,255,255,.10);
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #aeb5d0;
+        }
+
+        nav {
+            margin-top: 20px;
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #c5c9e0;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #36d9ff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #918cff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #36d9ff;
+        }
+
+        .course-heading {
+            margin-bottom: 25px;
+        }
+
+        .course-heading h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .course-heading p {
+            color: #aeb5d0;
+            line-height: 1.6;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .sidebar {
+            background: rgba(255,255,255,.045);
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,.10);
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+        }
+
+        .sidebar h3 {
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .lesson-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 13px;
+            border-radius: 9px;
+            background: rgba(255,255,255,.06);
+            text-decoration: none;
+            color: #c5c9e0;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .lesson-link:hover {
+            background: rgba(120,120,255,.18);
+        }
+
+        .lesson-link.active {
+            background: linear-gradient(90deg,#716aff,#5550d9);
+            color: white;
+        }
+
+        .lesson-status {
+            font-size: 12px;
+        }
+
+        .content-card {
+            background: rgba(255,255,255,.045);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,.10);
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+            min-height: 400px;
+        }
+
+        .lesson-number {
+            display: inline-block;
+            background: rgba(120,110,255,.18);
+            color: #aaa5ff;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .content-card h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .lesson-content {
+            color: #c5c9e0;
+            line-height: 1.9;
+            font-size: 16px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .example-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(54,217,255,.07);
+            border-left: 5px solid #716aff;
+            border-radius: 9px;
+        }
+
+        .example-box h3 {
+            margin-bottom: 12px;
+            color: #aaa5ff;
+        }
+
+        .example-box p {
+            line-height: 1.8;
+            color: #c5c9e0;
+            white-space: pre-wrap;
+        }
+
+        .wikipedia-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 13px;
+        }
+
+        .wiki-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .wiki-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(120,110,255,.18);
+            color: #aaa5ff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .wiki-heading h3 {
+            color: #ffffff;
+            font-size: 20px;
+        }
+
+        .wiki-heading p {
+            font-size: 13px;
+            color: #9299b8;
+            margin-top: 5px;
+        }
+
+        #wiki-status {
+            color: #aeb5d0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        #wiki-title {
+            font-size: 19px;
+            color: #aaa5ff;
+            margin-bottom: 12px;
+        }
+
+        #wiki-summary {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #c5c9e0;
+            white-space: pre-wrap;
+        }
+
+        .wiki-link {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 20px;
+            background: linear-gradient(90deg,#716aff,#5550d9);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .wiki-link:hover {
+            background: #3730a3;
+        }
+
+        .wiki-hidden {
+            display: none;
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            background: linear-gradient(90deg,#716aff,#5550d9);
+            color: white;
+            cursor: pointer;
+            transition: .3s;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover {
+            background: #3730a3;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.disabled {
+            background: #30364b;
+            color: #9299b8;
+            pointer-events: none;
+        }
+
+        .completion-form {
+            margin-top: 25px;
+        }
+
+        .lesson-quiz-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 18px 0;
+            padding: 14px 16px;
+            border: 1px solid rgba(145,140,255,.35);
+            border-radius: 10px;
+            background: rgba(113,106,255,.10);
+        }
+
+        .lesson-quiz-banner strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .lesson-quiz-banner span {
+            color: #aeb5d0;
+            font-size: 13px;
+        }
+
+        .lesson-quiz-link {
+            flex: none;
+            color: #fff;
+        }
+
+        .completed {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .not-completed {
+            color: #aeb5d0;
+        }
+
+        .empty {
+            background: rgba(255,255,255,.045);
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,.10);
+        }
+
+        .empty p {
+            color: #aeb5d0;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #050816;
+            text-align: center;
+            padding: 25px;
+            color: #777f9e;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255,255,255,.10);
+        }
+
+        @media(max-width: 800px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚛ Quantum Education</h1>
+    <p>Your interactive quantum learning classroom</p>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('courses') }}">Courses</a>
+        <a href="{{ url_for('lesson_quiz', slug=slug, lesson_index=selected) }}" style="padding:8px 12px; border-radius:8px; background:#087e83;">Quiz</a>
+        <a href="{{ url_for('progress') }}">My Progress</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <a href="{{ url_for('courses') }}" class="back-link">
+        ← Back to Courses
+    </a>
+
+    <div class="course-heading">
+        <h2>{{ course.title }}</h2>
+        <p>{{ course.description }}</p>
+    </div>
+
+    {% if lessons %}
+
+    <div class="layout">
+
+        <!-- LESSON SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h3>📚 Course Lessons</h3>
+
+            <div class="lesson-list">
+
+                {% for lesson in lessons %}
+
+                <div>
+                    <a
+                        href="{{ url_for('course_detail', slug=slug, lesson=lesson.index) }}"
+                        class="lesson-link {% if selected == lesson.index %}active{% endif %}"
+                    >
+                        <span>{{ loop.index }}. {{ lesson.title }}</span>
+                        <span class="lesson-status">{% if lesson.done %}✓{% else %}○{% endif %}</span>
+                    </a>
+                    <a
+                        href="{{ url_for('lesson_quiz', slug=slug, lesson_index=lesson.index) }}"
+                        style="display:block; margin:6px 0 10px 12px; padding:7px 9px; border-radius:7px; background:#087e83; color:white; font-size:12px; font-weight:bold; text-decoration:none;"
+                    >
+                        🧠 Take 5-question quiz
+                    </a>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </aside>
+
+        <!-- LESSON CONTENT -->
+
+        <section class="content-card">
+
+            {% set current = lessons[selected] %}
+
+            <span class="lesson-number">
+                LESSON {{ selected + 1 }} OF {{ lessons|length }}
+            </span>
+
+            <h2>{{ current.title }}</h2>
+
+            <div class="lesson-content">{{ current.content }}</div>
+
+            <div class="lesson-quiz-banner">
+                <div>
+                    <strong>5-Question Lesson Quiz</strong>
+                    <span>Pass with 4/5 to unlock lesson completion.</span>
+                </div>
+                <a class="nav-btn lesson-quiz-link"
+                   href="{{ url_for('lesson_quiz', slug=slug, lesson_index=current.index) }}">
+                    Take Quiz →
+                </a>
+            </div>
+
+            {% if current.example %}
+
+            <div class="example-box">
+                <h3>💡 Practical Example</h3>
+                <p>{{ current.example }}</p>
+            </div>
+
+            {% endif %}
+
+            <!-- WIKIPEDIA ADDITIONAL READING -->
+
+            <div
+                class="wikipedia-box"
+                id="wiki-widget"
+                data-lesson-title="{{ current.title | e }}"
+            >
+
+                <div class="wiki-heading">
+
+                    <div class="wiki-icon">W</div>
+
+                    <div>
+                        <h3>Additional Reading</h3>
+                        <p>Explore this topic through Wikipedia</p>
+                    </div>
+
+                </div>
+
+                <p id="wiki-status">
+                    Loading related Wikipedia information...
+                </p>
+
+                <div id="wiki-result" class="wiki-hidden">
+
+                    <h4 id="wiki-title"></h4>
+
+                    <p id="wiki-summary"></p>
+
+                    <a
+                        id="wiki-link"
+                        class="wiki-link"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Read Full Article →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- MARK LESSON COMPLETED -->
+
+            <div class="completion-form">
+
+                {% if current.done %}
+
+                    <p class="completed">
+                        ✓ Lesson Completed
+                    </p>
+                    <a class="nav-btn" href="{{ url_for('lesson_quiz', slug=slug, lesson_index=current.index) }}">
+                        Retake 5-Question Quiz
+                    </a>
+
+                {% else %}
+
+                    {% if quiz_passed %}
+                        <form
+                            method="POST"
+                            action="{{ url_for('finish_lesson', slug=slug, lesson_index=current.index) }}"
+                            style="margin-top:12px"
+                        >
+                            <button type="submit" class="nav-btn">
+                                Mark as Completed ✓
+                            </button>
+                        </form>
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+            <!-- PREVIOUS AND NEXT NAVIGATION -->
+
+            <div class="lesson-navigation">
+
+                {% if selected > 0 %}
+
+                    <a
+                        href="{{ url_for('course_detail', slug=slug, lesson=selected-1) }}"
+                        class="nav-btn"
+                    >
+                        ← Previous Lesson
+                    </a>
+
+                {% else %}
+
+                    <span class="nav-btn disabled">
+                        ← Previous Lesson
+                    </span>
+
+                {% endif %}
+
+                {% if selected < lessons|length - 1 %}
+
+                    <a
+                        href="{{ url_for('course_detail', slug=slug, lesson=selected+1) }}"
+                        class="nav-btn"
+                    >
+                        Next Lesson →
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{{ url_for('courses') }}"
+                        class="nav-btn"
+                    >
+                        Back to Courses
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Lessons Available</h3>
+            <p>This course does not have any lessons yet.</p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    © 2026 Quantum Education | Learn Beyond Limits
+</footer>
+
+<!-- WIKIPEDIA JAVASCRIPT -->
+
+<script>
+
+async function loadWikipedia() {
+
+    const widget = document.getElementById("wiki-widget");
+
+    if (!widget) return;
+
+    const lessonTitle = widget.dataset.lessonTitle;
+
+    const status = document.getElementById("wiki-status");
+    const result = document.getElementById("wiki-result");
+
+    const titleElement = document.getElementById("wiki-title");
+    const summaryElement = document.getElementById("wiki-summary");
+    const linkElement = document.getElementById("wiki-link");
+
+    if (!lessonTitle || !lessonTitle.trim()) {
+        status.textContent = "No lesson topic available.";
+        return;
+    }
+
+    try {
+
+        status.textContent =
+            "Searching Wikipedia for " + lessonTitle + "...";
+
+        const searchURL =
+            "https://en.wikipedia.org/w/api.php?action=query" +
+            "&list=search&srsearch=" +
+            encodeURIComponent(lessonTitle) +
+            "&format=json&origin=*";
+
+        const searchResponse = await fetch(searchURL);
+
+        if (!searchResponse.ok) {
+            throw new Error("Wikipedia search failed.");
+        }
+
+        const searchData = await searchResponse.json();
+
+        const articles = searchData.query?.search;
+
+        if (!articles || articles.length === 0) {
+            status.textContent =
+                "No related Wikipedia article was found.";
+            return;
+        }
+
+        const articleTitle = articles[0].title;
+
+        const summaryURL =
+            "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+            encodeURIComponent(articleTitle);
+
+        const summaryResponse = await fetch(summaryURL);
+
+        if (!summaryResponse.ok) {
+            throw new Error("Could not load article summary.");
+        }
+
+        const article = await summaryResponse.json();
+
+        titleElement.textContent =
+            article.title || articleTitle;
+
+        summaryElement.textContent =
+            article.extract || "No summary available.";
+
+        linkElement.href =
+            article.content_urls?.desktop?.page ||
+            "https://en.wikipedia.org/wiki/" +
+            encodeURIComponent(articleTitle.replace(/ /g, "_"));
+
+        status.classList.add("wiki-hidden");
+        result.classList.remove("wiki-hidden");
+
+    } catch (error) {
+
+        console.error("Wikipedia Error:", error);
+
+        status.textContent =
+            "Unable to load Wikipedia information. You can still continue learning.";
+
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadWikipedia);
+
+</script>
+
+</body>
+</html>

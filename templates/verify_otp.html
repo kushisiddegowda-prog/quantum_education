@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quantum Education — Verify OTP</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 25px;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: #fff;
+
+            background:
+                radial-gradient(
+                    circle at 20% 25%,
+                    rgba(89,104,255,.20),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 80% 75%,
+                    rgba(152,92,255,.16),
+                    transparent 30%
+                ),
+                #030511;
+
+            overflow: hidden;
+
+            position: relative;
+        }
+
+
+        /* GRID */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,.018) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,.018) 1px,
+                    transparent 1px
+                );
+
+            background-size: 60px 60px;
+
+            pointer-events: none;
+        }
+
+
+        /* ORBITAL DECORATION */
+
+        .quantum-system {
+
+            position: fixed;
+
+            width: 360px;
+
+            height: 360px;
+
+            right: -150px;
+
+            top: -100px;
+
+            pointer-events: none;
+
+            opacity: .7;
+        }
+
+
+        .orbit {
+
+            position: absolute;
+
+            inset: 50px;
+
+            border:
+                1px solid
+                rgba(115,130,255,.15);
+
+            border-radius: 50%;
+
+            transform:
+                rotate(45deg);
+
+            animation:
+                rotate 12s linear infinite;
+        }
+
+
+        .orbit-two {
+
+            transform:
+                rotate(-45deg);
+
+            animation-direction:
+                reverse;
+        }
+
+
+        .orbit::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #7886ff;
+
+            box-shadow:
+                0 0 18px #7886ff;
+
+            top: 10px;
+
+            left: 50%;
+
+        }
+
+
+        .core {
+
+            position: absolute;
+
+            inset: 135px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #7985ff,
+                    #34359a 55%,
+                    transparent 72%
+                );
+
+            box-shadow:
+                0 0 35px
+                rgba(105,118,255,.5);
+
+            font-weight: 800;
+
+            font-size: 18px;
+        }
+
+
+        /* CARD */
+
+        .otp-card {
+
+            width: min(470px, 100%);
+
+            padding: 45px;
+
+            position: relative;
+
+            z-index: 2;
+
+            border-radius: 24px;
+
+            border:
+                1px solid
+                rgba(120,130,255,.20);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.065),
+                    rgba(255,255,255,.025)
+                );
+
+            backdrop-filter:
+                blur(25px);
+
+            box-shadow:
+                0 35px 100px
+                rgba(0,0,0,.48),
+                0 0 70px
+                rgba(89,104,255,.08);
+
+            animation:
+                enter .7s ease;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            font-size: 19px;
+
+            font-weight: 700;
+
+            margin-bottom: 38px;
+        }
+
+
+        .brand-mark {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5968ff,
+                    #985cff
+                );
+
+            box-shadow:
+                0 0 30px
+                rgba(100,115,255,.4);
+        }
+
+
+        .brand span {
+            color: #8792ff;
+        }
+
+
+        /* EYEBROW */
+
+        .eyebrow {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #8995ff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .eyebrow::before {
+
+            content: "";
+
+            width: 26px;
+
+            height: 1px;
+
+            background: #7482ff;
+
+            box-shadow:
+                0 0 10px #7482ff;
+        }
+
+
+        /* HEADING */
+
+        h1 {
+
+            font-size:
+                clamp(36px, 7vw, 52px);
+
+            line-height: 1.05;
+
+            letter-spacing: -1.7px;
+
+            margin-bottom: 15px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ffffff,
+                    #9ba5ff,
+                    #d08aff
+                );
+
+            background-size: 200% auto;
+
+            background-clip: text;
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            animation:
+                gradient 5s linear infinite;
+        }
+
+
+        .subtitle {
+
+            color: #8d95b5;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* FLASH */
+
+        .flash-message {
+
+            padding: 13px 15px;
+
+            margin-bottom: 20px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,80,100,.07);
+
+            border:
+                1px solid
+                rgba(255,100,120,.25);
+
+            color: #ffabb8;
+
+            font-size: 12px;
+        }
+
+
+        /* OTP INPUT */
+
+        .otp-label {
+
+            display: block;
+
+            color: #aeb4ce;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .otp-input {
+
+            width: 100%;
+
+            height: 70px;
+
+            padding: 0 15px;
+
+            text-align: center;
+
+            letter-spacing: 13px;
+
+            font-size: 28px;
+
+            font-weight: 700;
+
+            color: white;
+
+            background:
+                rgba(255,255,255,.035);
+
+            border:
+                1px solid
+                rgba(140,150,255,.18);
+
+            border-radius: 13px;
+
+            outline: none;
+
+            transition: .3s ease;
+        }
+
+
+        .otp-input::placeholder {
+
+            color: #4e5675;
+
+            letter-spacing: 6px;
+
+        }
+
+
+        .otp-input:focus {
+
+            border-color:
+                #7180ff;
+
+            background:
+                rgba(105,118,255,.055);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(105,118,255,.07),
+                0 0 30px
+                rgba(105,118,255,.10);
+        }
+
+
+        /* BUTTON */
+
+        .verify-btn {
+
+            width: 100%;
+
+            height: 55px;
+
+            margin-top: 22px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5968ff,
+                    #985cff
+                );
+
+            box-shadow:
+                0 12px 30px
+                rgba(89,104,255,.25);
+
+            transition: .3s ease;
+        }
+
+
+        .verify-btn:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 18px 40px
+                rgba(89,104,255,.38);
+        }
+
+
+        /* SECURITY */
+
+        .security {
+
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.07);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            color: #68708f;
+
+            font-size: 10px;
+
+            letter-spacing: .7px;
+        }
+
+
+        .security-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #67e8a5;
+
+            box-shadow:
+                0 0 12px #67e8a5;
+        }
+
+
+        /* ANIMATIONS */
+
+        @keyframes rotate {
+
+            from {
+                transform:
+                    rotate(0deg);
+            }
+
+            to {
+                transform:
+                    rotate(360deg);
+            }
+        }
+
+
+        @keyframes enter {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(25px)
+                    scale(.98);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        @keyframes gradient {
+
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+
+        /* MOBILE */
+
+        @media(max-width:550px) {
+
+            body {
+                padding: 16px;
+            }
+
+            .otp-card {
+                padding: 32px 24px;
+            }
+
+            .quantum-system {
+                display: none;
+            }
+
+            .otp-input {
+                letter-spacing: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="quantum-system">
+
+    <div class="orbit"></div>
+
+    <div class="orbit orbit-two"></div>
+
+    <div class="core">
+        Q
+    </div>
+
+</div>
+
+
+<main class="otp-card">
+
+
+    <div class="brand">
+
+        <div class="brand-mark">
+            Q
+        </div>
+
+        Quantum
+        <span>Education</span>
+
+    </div>
+
+
+    <div class="eyebrow">
+        SECURITY VERIFICATION
+    </div>
+
+
+    <h1>
+        Verify your
+        identity.
+    </h1>
+
+
+    <p class="subtitle">
+
+        Enter the six-digit verification code
+        sent to your registered email address.
+
+    </p>
+
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <form method="POST">
+
+
+        <label
+            class="otp-label"
+            for="otp">
+
+            ENTER SIX-DIGIT OTP
+
+        </label>
+
+
+        <input
+            id="otp"
+            class="otp-input"
+            type="text"
+            name="otp"
+            placeholder="••••••"
+            maxlength="6"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            required>
+
+
+        <button
+            class="verify-btn"
+            type="submit">
+
+            Verify OTP →
+
+        </button>
+
+
+    </form>
+
+
+    <div class="security">
+
+        <span class="security-dot"></span>
+
+        SECURE VERIFICATION CHANNEL
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

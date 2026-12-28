@@ -1,0 +1,323 @@
+
+{% extends "admin_base.html" %}
+
+{% block title %}Lessons{% endblock %}
+
+{% block content %}
+
+<h1 class="heading">Lessons: {{ course.title }}</h1>
+
+<p>
+    <a href="{{ url_for('admin.courses') }}">← Back to courses</a>
+</p>
+
+<!-- ADD LESSON -->
+<section class="panel" style="margin:18px 0; padding:20px;">
+    <h2>Add lesson</h2>
+
+    <form method="post"
+          action="{{ url_for('admin.lesson_add', slug=slug) }}"
+          class="form-grid">
+
+        <label>
+            Lesson title
+            <input name="title" required>
+        </label>
+
+        <label>
+            Lesson content
+            <textarea name="content" rows="5" required></textarea>
+        </label>
+
+        <label>
+            Example / key point
+            <textarea name="example" rows="3"></textarea>
+        </label>
+
+        <button class="btn" type="submit">Add lesson</button>
+    </form>
+</section>
+
+
+<!-- LESSON LIST -->
+{% for l in lessons %}
+
+<details class="panel lesson-edit"
+         style="margin:18px 0; padding:18px;">
+
+    <summary style="cursor:pointer; font-weight:700;">
+        {{ loop.index }}. {{ l.title }}
+        <span style="opacity:.7;">
+            ({{ l.questions|length }} quiz questions)
+        </span>
+    </summary>
+
+
+    <!-- EDIT LESSON -->
+    <form method="post"
+          action="{{ url_for('admin.lesson_edit', lesson_id=l.id) }}"
+          class="form-grid"
+          style="margin-top:20px;">
+
+        <input type="hidden" name="slug" value="{{ slug }}">
+
+        <label>
+            Title
+            <input name="title" value="{{ l.title }}" required>
+        </label>
+
+        <label>
+            Content
+            <textarea name="content" rows="5" required>{{ l.content }}</textarea>
+        </label>
+
+        <label>
+            Example
+            <textarea name="example" rows="3">{{ l.example }}</textarea>
+        </label>
+
+        <button class="btn" type="submit">Save lesson</button>
+    </form>
+
+
+    <!-- DELETE LESSON -->
+    <form method="post"
+          action="{{ url_for('admin.lesson_delete', lesson_id=l.id) }}"
+          onsubmit="return confirm('Delete this lesson and its quiz questions?');"
+          style="margin:12px 0 25px;">
+
+        <input type="hidden" name="slug" value="{{ slug }}">
+
+        <button class="btn danger" type="submit">
+            Delete lesson
+        </button>
+    </form>
+
+
+    <hr style="opacity:.2; margin:25px 0;">
+
+
+    <!-- ADD QUIZ QUESTION -->
+    <section style="margin-top:20px;">
+
+        <h2>Lesson Quiz</h2>
+
+        <p style="opacity:.75;">
+            Every lesson must have exactly 5 questions. Students pass with 4/5.
+        </p>
+
+        <p style="margin:10px 0 14px;">
+            <strong>{{ l.questions|length }} / 5 questions</strong>
+            {% if l.questions|length == 5 %}
+                <span class="tag">Quiz ready</span>
+            {% else %}
+                <span class="tag" style="background:#4b2630;color:#ffd1dc">Add {{ 5 - l.questions|length }} more</span>
+            {% endif %}
+        </p>
+
+        <form method="post"
+              action="{{ url_for('admin.quiz_seed', lesson_id=l.id) }}"
+              onsubmit="return confirm('Replace this lesson quiz with 5 generated questions?');"
+              style="margin-bottom:18px;">
+            <input type="hidden" name="slug" value="{{ slug }}">
+            <button class="btn" type="submit">Generate / reset 5 questions</button>
+        </form>
+
+        {% if l.questions|length < 5 %}
+        <form method="post"
+              action="{{ url_for('admin.quiz_add', lesson_id=l.id) }}"
+              class="form-grid">
+
+            <input type="hidden" name="slug" value="{{ slug }}">
+
+            <label>
+                Question
+                <textarea name="question_text"
+                          rows="3"
+                          required
+                          placeholder="Enter your question"></textarea>
+            </label>
+
+            <label>
+                Option A
+                <input name="option_a" required>
+            </label>
+
+            <label>
+                Option B
+                <input name="option_b" required>
+            </label>
+
+            <label>
+                Option C
+                <input name="option_c" required>
+            </label>
+
+            <label>
+                Option D
+                <input name="option_d" required>
+            </label>
+
+            <label>
+                Correct answer
+                <select name="correct_option" required>
+                    <option value="">Select correct answer</option>
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+                </select>
+            </label>
+
+            <label>
+                Explanation
+                <textarea name="explanation"
+                          rows="3"
+                          required
+                          placeholder="Explain why this answer is correct"></textarea>
+            </label>
+
+            <button class="btn" type="submit">
+                + Add quiz question
+            </button>
+
+        </form>
+        {% else %}
+        <p class="muted" style="margin-top:12px;">This lesson has 5 questions. Edit or delete existing questions below.</p>
+        {% endif %}
+
+    </section>
+
+
+    <!-- EXISTING QUIZ QUESTIONS -->
+    <section style="margin-top:30px;">
+
+        <h3>Existing Quiz Questions</h3>
+
+        {% for q in l.questions %}
+
+        <details style="padding:15px; margin:12px 0;
+                        border:1px solid rgba(128,128,128,.3);
+                        border-radius:10px;">
+
+            <summary style="cursor:pointer;">
+                {{ loop.index }}. {{ q.question_text }}
+            </summary>
+
+            <!-- EDIT QUESTION -->
+            <form method="post"
+                  action="{{ url_for('admin.quiz_edit', question_id=q.id) }}"
+                  class="form-grid"
+                  style="margin-top:15px;">
+
+                <input type="hidden" name="slug" value="{{ slug }}">
+
+                <label>
+                    Question
+                    <textarea name="question_text"
+                              rows="3"
+                              required>{{ q.question_text }}</textarea>
+                </label>
+
+                <label>
+                    Option A
+                    <input name="option_a"
+                           value="{{ q.option_a }}"
+                           required>
+                </label>
+
+                <label>
+                    Option B
+                    <input name="option_b"
+                           value="{{ q.option_b }}"
+                           required>
+                </label>
+
+                <label>
+                    Option C
+                    <input name="option_c"
+                           value="{{ q.option_c }}"
+                           required>
+                </label>
+
+                <label>
+                    Option D
+                    <input name="option_d"
+                           value="{{ q.option_d }}"
+                           required>
+                </label>
+
+                <label>
+                    Correct answer
+                    <select name="correct_option" required>
+                        <option value="A"
+                            {% if q.correct_option == 'A' %}selected{% endif %}>
+                            Option A
+                        </option>
+
+                        <option value="B"
+                            {% if q.correct_option == 'B' %}selected{% endif %}>
+                            Option B
+                        </option>
+
+                        <option value="C"
+                            {% if q.correct_option == 'C' %}selected{% endif %}>
+                            Option C
+                        </option>
+
+                        <option value="D"
+                            {% if q.correct_option == 'D' %}selected{% endif %}>
+                            Option D
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Explanation
+                    <textarea name="explanation"
+                              rows="3"
+                              required>{{ q.explanation }}</textarea>
+                </label>
+
+                <button class="btn" type="submit">
+                    Save question
+                </button>
+
+            </form>
+
+
+            <!-- DELETE QUESTION -->
+            <form method="post"
+                  action="{{ url_for('admin.quiz_delete', question_id=q.id) }}"
+                  onsubmit="return confirm('Delete this quiz question?');"
+                  style="margin-top:12px;">
+
+                <input type="hidden" name="slug" value="{{ slug }}">
+
+                <button class="btn danger" type="submit">
+                    Delete question
+                </button>
+
+            </form>
+
+        </details>
+
+        {% else %}
+
+        <p style="opacity:.7;">
+            No quiz questions added to this lesson yet.
+        </p>
+
+        {% endfor %}
+
+    </section>
+
+</details>
+
+{% else %}
+
+<p>No lessons yet.</p>
+
+{% endfor %}
+
+{% endblock %}

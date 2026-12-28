@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Assignment</title>
+
+    <style>
+        body {
+            background: #050816;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px 20px;
+        }
+
+        .box {
+            max-width: 650px;
+            margin: auto;
+            background: #151c32;
+            padding: 30px;
+            border-radius: 16px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0 20px;
+            background: #0b1122;
+            border: 1px solid #39415e;
+            color: white;
+            border-radius: 8px;
+        }
+
+        textarea { min-height: 120px; }
+
+        button {
+            background: #7657ff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        a { color: #aaa5ff; }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Edit Assignment</h1>
+
+    <form method="POST">
+
+        <label>Title</label>
+
+        <input
+            type="text"
+            name="title"
+            value="{{ assignment.title }}"
+            required
+        >
+
+        <label>Description</label>
+
+        <textarea name="description" required>{{ assignment.description }}</textarea>
+
+        <label>Due Date</label>
+
+        <input
+            type="date"
+            name="due_date"
+            value="{{ assignment.due_date.strftime('%Y-%m-%d') if assignment.due_date.strftime else assignment.due_date }}"
+            required
+        >
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('admin_assignments') }}">
+        ← Back to Assignments
+    </a>
+
+</div>
+
+</body>
+</html>

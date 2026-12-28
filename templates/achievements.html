@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements | Quantum Education</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; font-family: Arial, sans-serif; color: #eef2ff; background: #070b18; }
+        header { padding: 22px 7%; background: linear-gradient(135deg, #111827, #312e81); border-bottom: 1px solid #4f46e5; }
+        header h1 { margin: 0 0 14px; }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: #f8fafc; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #a5b4fc; }
+        main { width: 86%; max-width: 1100px; margin: 36px auto; }
+        .intro { color: #aab4cf; margin-bottom: 24px; }
+        .flash { margin-bottom: 16px; padding: 12px 14px; border: 1px solid #a64c70; border-radius: 10px; background: #351a27; color: #fecaca; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .stat, .badge { border: 1px solid #26324a; border-radius: 14px; background: #111827; }
+        .stat { padding: 18px; }
+        .stat strong { display: block; margin-top: 8px; font-size: 28px; color: #a5b4fc; }
+        .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .badge { padding: 20px; opacity: 0.55; }
+        .badge.earned { opacity: 1; border-color: #6d61df; box-shadow: 0 10px 30px rgba(79,70,229,.14); }
+        .badge h3 { margin: 10px 0 8px; }
+        .badge p { margin: 0; color: #aab4cf; line-height: 1.5; }
+        .badge-icon { font-size: 34px; }
+        .status { color: #86efac; font-size: 13px; font-weight: bold; }
+        .locked { color: #aab4cf; font-size: 13px; }
+        @media (max-width: 600px) { main { width: 92%; } }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Quantum Education</h1>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('courses') }}">Courses</a>
+        <a href="{{ url_for('achievements') }}">Achievements</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+<main>
+    <h1>Achievements</h1>
+    <p class="intro">Track your learning milestones and earned badges.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+    {% endwith %}
+
+    <section class="stats">
+        <article class="stat"><span>Completed courses</span><strong>{{ completed_courses }}</strong></article>
+        <article class="stat"><span>Passed quizzes</span><strong>{{ passed_quizzes }}</strong></article>
+    </section>
+
+    {% set badge_items = [
+        ('First Steps', 'Complete your first course', '🏁'),
+        ('Quiz Master', 'Pass your first quiz', '🏆'),
+        ('Knowledge Seeker', 'Complete 3 courses', '🔮'),
+        ('Quantum Explorer', 'Complete 5 courses', '⚛️')
+    ] %}
+
+    <section class="badges">
+        {% for name, description, icon in badge_items %}
+            {% set earned = name in achievements %}
+            <article class="badge {% if earned %}earned{% endif %}">
+                <div class="badge-icon">{{ icon }}</div>
+                <h3>{{ name }}</h3>
+                <p>{{ description }}</p>
+                {% if earned %}
+                    <p class="status">Earned</p>
+                {% else %}
+                    <p class="locked">Not yet earned</p>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </section>
+</main>
+</body>
+</html>

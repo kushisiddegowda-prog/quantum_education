@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Quantum Quiz</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:Arial;
+    background:#050816;
+    color:white;
+}
+
+.container {
+    width:90%;
+    max-width:800px;
+    margin:auto;
+    padding:50px 0;
+}
+
+.quiz {
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.option {
+    display:block;
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.04);
+    color:white;
+    text-align:left;
+    cursor:pointer;
+}
+
+.option:hover {
+    background:rgba(100,90,255,.15);
+}
+
+#result {
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="{{ url_for('dashboard') }}">
+← Dashboard
+</a>
+
+<h1>🧠 Quantum Computing Quiz</h1>
+
+<div class="quiz">
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+{
+    question:"What is the basic unit of quantum information?",
+    options:[
+        "Byte",
+        "Qubit",
+        "Pixel",
+        "Register"
+    ],
+    answer:"Qubit"
+},
+
+{
+    question:"Which phenomenon allows a quantum system to exist in a combination of states?",
+    options:[
+        "Compilation",
+        "Superposition",
+        "Encryption",
+        "Iteration"
+    ],
+    answer:"Superposition"
+},
+
+{
+    question:"Which gate is commonly used to create a superposition from |0⟩?",
+    options:[
+        "X Gate",
+        "Z Gate",
+        "Hadamard Gate",
+        "Y Gate"
+    ],
+    answer:"Hadamard Gate"
+}
+
+];
+
+
+let current = 0;
+let score = 0;
+
+
+function loadQuestion() {
+
+    const q = questions[current];
+
+    document.getElementById("question").innerHTML =
+        (current + 1) + ". " + q.question;
+
+    const options =
+        document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const button =
+            document.createElement("button");
+
+        button.className = "option";
+
+        button.innerText = option;
+
+        button.onclick = () =>
+            checkAnswer(option);
+
+        options.appendChild(button);
+
+    });
+
+}
+
+
+function checkAnswer(selected) {
+
+    if (selected === questions[current].answer) {
+
+        score++;
+
+    }
+
+    current++;
+
+    if (current < questions.length) {
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        document.getElementById("question").innerHTML =
+            "Quiz Completed 🎉";
+
+        document.getElementById("options").innerHTML = "";
+
+        document.getElementById("result").innerHTML =
+            "Your score: " +
+            score +
+            " / " +
+            questions.length;
+
+    }
+
+}
+
+
+loadQuestion();
+
+</script>
+
+</body>
+
+</html>
