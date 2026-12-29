@@ -81,6 +81,16 @@
             {% endif %}
         </form>
 
+        {% if score is not none %}
+            {% if submitted_to_admin %}
+                <div class="result {% if passed %}passed{% else %}failed{% endif %}">✓ Quiz result submitted to the admin</div>
+            {% else %}
+                <form method="post" action="{{ url_for('submit_lesson_quiz_to_admin', slug=slug, lesson_index=lesson_index) }}">
+                    <button type="submit">Submit Quiz Result to Admin</button>
+                </form>
+            {% endif %}
+        {% endif %}
+
         {% if passed %}
             <form method="post" action="{{ url_for('finish_lesson', slug=slug, lesson_index=lesson_index) }}">
                 <button type="submit">Mark Lesson as Completed</button>

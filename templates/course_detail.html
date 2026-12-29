@@ -140,7 +140,88 @@
         }
 
         .lesson-status {
+            min-width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .lesson-status.completed {
+            padding: 0;
+            min-width: 28px;
+            background: #16a34a;
+            color: #ffffff;
+            border: 2px solid #4ade80;
+            box-shadow: 0 3px 12px rgba(34,197,94,.35);
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .lesson-status.not-completed {
+            width: 24px;
+            padding: 0;
+            background: rgba(255,255,255,.08);
+            color: #9299b8;
+            border: 1px solid rgba(255,255,255,.14);
+        }
+
+        .sidebar-complete-form {
+            margin: 7px 0 12px 12px;
+        }
+
+        .sidebar-complete-button {
+            width: calc(100% - 12px);
+            border: 0;
+            border-radius: 7px;
+            padding: 8px 9px;
+            background: #16a34a;
+            color: #ffffff;
             font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .sidebar-complete-button:hover {
+            background: #15803d;
+        }
+
+        .sidebar-completed-label {
+            display: block;
+            margin: 7px 0 12px 12px;
+            color: #4ade80;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .lesson-title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lesson-title-row h2 {
+            margin-bottom: 0;
+        }
+
+        .lesson-completed-badge {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #22c55e;
+            color: #052e16;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 0 0 4px rgba(34,197,94,.12);
         }
 
         .content-card {
@@ -430,14 +511,29 @@
                         class="lesson-link {% if selected == lesson.index %}active{% endif %}"
                     >
                         <span>{{ loop.index }}. {{ lesson.title }}</span>
-                        <span class="lesson-status">{% if lesson.done %}✓{% else %}○{% endif %}</span>
+                        {% if lesson.done %}
+                        <span class="lesson-status completed" role="img" aria-label="Lesson completed" title="Lesson completed">✓</span>
+                        {% else %}
+                        <span class="lesson-status not-completed" role="img" aria-label="Lesson not completed yet" title="Lesson not completed yet">✓</span>
+                        {% endif %}
                     </a>
                     <a
                         href="{{ url_for('lesson_quiz', slug=slug, lesson_index=lesson.index) }}"
-                        style="display:block; margin:6px 0 10px 12px; padding:7px 9px; border-radius:7px; background:#087e83; color:white; font-size:12px; font-weight:bold; text-decoration:none;"
+                        style="display:block; margin:6px 0 7px 12px; padding:7px 9px; border-radius:7px; background:#087e83; color:white; font-size:12px; font-weight:bold; text-decoration:none;"
                     >
                         🧠 Take 5-question quiz
                     </a>
+                    {% if lesson.done %}
+                    <span class="sidebar-completed-label">✓ COMPLETED</span>
+                    {% else %}
+                    <form
+                        class="sidebar-complete-form"
+                        method="POST"
+                        action="{{ url_for('finish_lesson', slug=slug, lesson_index=lesson.index) }}"
+                    >
+                        <button type="submit" class="sidebar-complete-button">✓ Mark as Completed</button>
+                    </form>
+                    {% endif %}
                 </div>
 
                 {% endfor %}
@@ -456,14 +552,19 @@
                 LESSON {{ selected + 1 }} OF {{ lessons|length }}
             </span>
 
-            <h2>{{ current.title }}</h2>
+            <div class="lesson-title-row">
+                <h2>{{ current.title }}</h2>
+                {% if current.done %}
+                <span class="lesson-completed-badge" role="img" aria-label="Lesson completed" title="Lesson completed">✔</span>
+                {% endif %}
+            </div>
 
             <div class="lesson-content">{{ current.content }}</div>
 
             <div class="lesson-quiz-banner">
                 <div>
                     <strong>5-Question Lesson Quiz</strong>
-                    <span>Pass with 4/5 to unlock lesson completion.</span>
+                    <span>Submit the quiz to record your score. You can mark the lesson complete manually at any time.</span>
                 </div>
                 <a class="nav-btn lesson-quiz-link"
                    href="{{ url_for('lesson_quiz', slug=slug, lesson_index=current.index) }}">
@@ -530,7 +631,7 @@
                 {% if current.done %}
 
                     <p class="completed">
-                        ✓ Lesson Completed
+                        ✔ Lesson Completed
                     </p>
                     <a class="nav-btn" href="{{ url_for('lesson_quiz', slug=slug, lesson_index=current.index) }}">
                         Retake 5-Question Quiz
@@ -538,17 +639,15 @@
 
                 {% else %}
 
-                    {% if quiz_passed %}
-                        <form
-                            method="POST"
-                            action="{{ url_for('finish_lesson', slug=slug, lesson_index=current.index) }}"
-                            style="margin-top:12px"
-                        >
-                            <button type="submit" class="nav-btn">
-                                Mark as Completed ✓
-                            </button>
-                        </form>
-                    {% endif %}
+                    <form
+                        method="POST"
+                        action="{{ url_for('finish_lesson', slug=slug, lesson_index=current.index) }}"
+                        style="margin-top:12px"
+                    >
+                        <button type="submit" class="nav-btn">
+                            ✓ Mark as Completed
+                        </button>
+                    </form>
 
                 {% endif %}
 

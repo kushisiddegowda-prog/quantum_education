@@ -50,12 +50,13 @@
 
     <section class="stats">
         <article class="stat"><span>Completed courses</span><strong>{{ completed_courses }}</strong></article>
+        <article class="stat"><span>Submitted quizzes</span><strong>{{ submitted_quizzes | default(0) }}</strong></article>
         <article class="stat"><span>Passed quizzes</span><strong>{{ passed_quizzes }}</strong></article>
     </section>
 
     {% set badge_items = [
         ('First Steps', 'Complete your first course', '🏁'),
-        ('Quiz Master', 'Pass your first quiz', '🏆'),
+        ('Quiz Master', 'Complete your first quiz', '🏆'),
         ('Knowledge Seeker', 'Complete 3 courses', '🔮'),
         ('Quantum Explorer', 'Complete 5 courses', '⚛️')
     ] %}

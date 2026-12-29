@@ -20,10 +20,22 @@ app = Flask(
     static_folder=os.path.join(BASE_DIR, "static")
 )
 
+# Do not reuse compiled templates while the app is under active development.
+app.jinja_env.cache = None
+app.config["TEMPLATES_AUTO_RELOAD"] = True
+
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 if not app.secret_key:
     raise RuntimeError("FLASK_SECRET_KEY is missing. Set it in the .env file.")
 
+
+@app.after_request
+def disable_html_cache(response):
+    if response.mimetype == "text/html":
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
 
 
 MYSQL_HOST = os.getenv("MYSQL_HOST", "localhost")
@@ -128,10 +140,18 @@ def ensure_learning_tables():
             lesson_index INT NOT NULL,
             score INT NOT NULL,
             passed BOOLEAN NOT NULL DEFAULT FALSE,
+            submitted_to_admin BOOLEAN NOT NULL DEFAULT FALSE,
             attempted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             UNIQUE KEY unique_lesson_quiz (user_id, course_slug, lesson_index)
         )
     """)
+
+    try:
+        cur.execute("ALTER TABLE lesson_quiz_results ADD COLUMN submitted_to_admin BOOLEAN NOT NULL DEFAULT FALSE")
+    except mysql.connector.Error:
+        pass
+
+    cur.execute("UPDATE lesson_quiz_results SET submitted_to_admin=TRUE WHERE id IS NOT NULL")
 
     conn.commit()
     cur.close()
@@ -187,6 +207,25 @@ def is_lesson_quiz_passed(user_id, course_slug, lesson_index):
         """, (user_id, course_slug, lesson_index))
         row = cur.fetchone()
         return bool(row and row[0])
+    finally:
+        cur.close()
+        conn.close()
+
+
+def get_lesson_quiz_result(user_id, course_slug, lesson_index):
+    ensure_learning_tables()
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    try:
+        cur.execute("""
+            SELECT score, passed
+            FROM lesson_quiz_results
+            WHERE user_id=%s AND course_slug=%s AND lesson_index=%s
+            LIMIT 1
+        """, (user_id, course_slug, lesson_index))
+        row = cur.fetchone()
+        return {"score": int(row[0]), "passed": bool(row[1])} if row else None
     finally:
         cur.close()
         conn.close()
@@ -615,7 +654,17 @@ def course_detail(slug):
         quiz_passed = is_lesson_quiz_passed(session["user_id"], slug, selected)
     except Exception:
         quiz_passed = session.get(f"lesson_quiz_passed:{slug}:{selected}", False)
-    return render_template("course_detail.html", course=course, slug=slug, lessons=lessons, selected=selected, quiz_passed=quiz_passed)
+    course_template_path = os.path.join(app.template_folder, "course_detail.html")
+    with open(course_template_path, "r", encoding="utf-8") as course_template_file:
+        course_template = course_template_file.read()
+    return render_template_string(
+        course_template,
+        course=course,
+        slug=slug,
+        lessons=lessons,
+        selected=selected,
+        quiz_passed=quiz_passed
+    )
 
 def build_lesson_quiz(course_slug, lesson_index):
     course = COURSE_DATA.get(course_slug)
@@ -735,16 +784,20 @@ def lesson_quiz(slug, lesson_index):
             session[f"lesson_quiz_passed:{slug}:{lesson_index}"] = True
             try:
                 save_lesson_quiz_result(session["user_id"], slug, lesson_index, score, True)
+                mark_lesson_quiz_submitted(session["user_id"], slug, lesson_index)
             except Exception as error:
                 flash("Quiz passed, but progress could not be saved: " + str(error))
-            flash("Lesson quiz passed! You can now mark the lesson as completed.")
+            session[f"lesson_quiz_submitted_admin:{slug}:{lesson_index}"] = True
+            flash("Quiz submitted to the admin. Lesson quiz passed! You can now mark the lesson as completed.")
         else:
             session[f"lesson_quiz_passed:{slug}:{lesson_index}"] = False
             try:
                 save_lesson_quiz_result(session["user_id"], slug, lesson_index, score, False)
+                mark_lesson_quiz_submitted(session["user_id"], slug, lesson_index)
             except Exception:
                 pass
-            flash("You need 4 out of 5 answers to pass. Review the lesson and try again.")
+            session[f"lesson_quiz_submitted_admin:{slug}:{lesson_index}"] = True
+            flash("Quiz submitted to the admin. You need 4 out of 5 answers to pass. Review and try again.")
 
     return render_template(
         "lesson_quiz.html",
@@ -755,8 +808,52 @@ def lesson_quiz(slug, lesson_index):
         quiz=quiz,
         score=score,
         passed=passed,
-        answers=answers
+        answers=answers,
+        submitted_to_admin=session.get(f"lesson_quiz_submitted_admin:{slug}:{lesson_index}", False)
     )
+
+
+@app.route("/course/<slug>/lesson/<int:lesson_index>/quiz/submit-admin", methods=["POST"])
+def submit_lesson_quiz_to_admin(slug, lesson_index):
+    if not require_login():
+        return redirect(url_for("login"))
+
+    course = COURSE_DATA.get(slug)
+    if not course or lesson_index < 0 or lesson_index >= len(course["lessons"]):
+        return "Lesson not found", 404
+
+    result = get_lesson_quiz_result(session["user_id"], slug, lesson_index)
+    if not result:
+        flash("Submit the quiz first so its score can be sent to the admin.")
+        return redirect(url_for("lesson_quiz", slug=slug, lesson_index=lesson_index))
+
+    save_lesson_quiz_result(
+        session["user_id"],
+        slug,
+        lesson_index,
+        result["score"],
+        result["passed"]
+    )
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            UPDATE lesson_quiz_results
+            SET submitted_to_admin=TRUE,
+                attempted_at=CURRENT_TIMESTAMP
+            WHERE user_id=%s AND course_slug=%s AND lesson_index=%s
+        """, (session["user_id"], slug, lesson_index))
+        conn.commit()
+    finally:
+        cur.close()
+        conn.close()
+
+    session[f"lesson_quiz_submitted_admin:{slug}:{lesson_index}"] = True
+    flash("Quiz result submitted to the admin for review.")
+
+    return redirect(url_for("lesson_quiz", slug=slug, lesson_index=lesson_index))
+
 
 @app.route("/finish-lesson/<slug>/<int:lesson_index>", methods=["POST"])
 def finish_lesson(slug, lesson_index):
@@ -768,15 +865,6 @@ def finish_lesson(slug, lesson_index):
 
     if not course or lesson_index < 0 or lesson_index >= len(course["lessons"]):
         return "Lesson not found", 404
-
-    try:
-        quiz_passed = is_lesson_quiz_passed(session["user_id"], slug, lesson_index)
-    except Exception:
-        quiz_passed = session.get(f"lesson_quiz_passed:{slug}:{lesson_index}", False)
-
-    if not quiz_passed:
-        flash("Pass the 5-question lesson quiz before marking this lesson complete.")
-        return redirect(url_for("lesson_quiz", slug=slug, lesson_index=lesson_index))
 
     mark_lesson_completed(session["user_id"], slug, lesson_index)
 
@@ -3817,8 +3905,46 @@ def ensure_quiz_tables():
         conn.close()
 
 
+def mark_lesson_quiz_submitted(user_id, course_slug, lesson_index):
+    ensure_learning_tables()
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+    try:
+        cur.execute("""
+            UPDATE lesson_quiz_results
+            SET submitted_to_admin=TRUE,
+                attempted_at=CURRENT_TIMESTAMP
+            WHERE user_id=%s AND course_slug=%s AND lesson_index=%s
+        """, (user_id, course_slug, lesson_index))
+        conn.commit()
+    finally:
+        cur.close()
+        conn.close()
+
+
+def get_submitted_quizzes(user_id):
+    ensure_learning_tables()
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    try:
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM lesson_quiz_results
+            WHERE user_id = %s AND submitted_to_admin = TRUE
+        """, (user_id,))
+        result = cur.fetchone()
+        return int(result[0]) if result else 0
+    finally:
+        cur.close()
+        conn.close()
+
+
 def get_passed_quizzes(user_id):
     ensure_quiz_tables()
+    ensure_learning_tables()
 
     conn = get_db_connection()
     cur = conn.cursor()
@@ -3829,9 +3955,16 @@ def get_passed_quizzes(user_id):
             FROM quiz_results
             WHERE user_id = %s AND passed = TRUE
         """, (user_id,))
+        general_passed = cur.fetchone()[0] or 0
 
-        result = cur.fetchone()
-        return result[0] if result else 0
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM lesson_quiz_results
+            WHERE user_id = %s AND passed = TRUE
+        """, (user_id,))
+        lesson_passed = cur.fetchone()[0] or 0
+
+        return int(general_passed) + int(lesson_passed)
 
     finally:
         cur.close()
@@ -3851,17 +3984,19 @@ def achievements():
     try:
         completed_courses = get_completed_courses(user_id)
         passed_quizzes = get_passed_quizzes(user_id)
+        submitted_quizzes = get_submitted_quizzes(user_id)
     except Exception as error:
         flash(f"Unable to load achievements: {error}")
         completed_courses = 0
         passed_quizzes = 0
+        submitted_quizzes = 0
 
     earned_achievements = []
 
     if completed_courses >= 1:
         earned_achievements.append("First Steps")
 
-    if passed_quizzes >= 1:
+    if submitted_quizzes >= 1:
         earned_achievements.append("Quiz Master")
 
     if completed_courses >= 3:
@@ -3870,11 +4005,15 @@ def achievements():
     if completed_courses >= 5:
         earned_achievements.append("Quantum Explorer")
 
-    return render_template(
-        "achievements.html",
+    achievements_template_path = os.path.join(app.template_folder, "achievements.html")
+    with open(achievements_template_path, "r", encoding="utf-8") as achievements_template_file:
+        achievements_template = achievements_template_file.read()
+    return render_template_string(
+        achievements_template,
         achievements=earned_achievements,
         completed_courses=completed_courses,
-        passed_quizzes=passed_quizzes
+        passed_quizzes=passed_quizzes,
+        submitted_quizzes=submitted_quizzes
     )
 
 @app.route(
